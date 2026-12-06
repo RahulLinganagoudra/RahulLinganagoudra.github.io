@@ -4,155 +4,253 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shivanagouda Linganagoudra | Gameplay Programmer</title>
-<meta name="description" content="Gameplay programmer and game designer working in Unity and C#: mobile games at Amgo Games, free-flow combat, seamless loading tech and open-source Unity tools.">
+<meta name="description" content="Gameplay programmer working in Unity and C#: gameplay videos, mobile games at Amgo Games, free-flow combat, seamless loading tech and open-source Unity tools.">
 <meta property="og:title" content="Shivanagouda Linganagoudra | Gameplay Programmer">
 <meta property="og:description" content="Gameplay programmer working in Unity and C#. Gameplay videos, shipped mobile games and open-source Unity tools.">
 <meta property="og:image" content="https://static.wixstatic.com/media/dc4efa_35e1b38da7c84cf3929d6f3028ade2d1f003.jpg/v1/fill/w_1200,h_630,al_c,q_80,enc_auto/bronfire.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F8F5EE">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8F5EE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161925">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('js-motion');
+</script>
 <style>
 :root {
-  --paper: #F8F5EE;
-  --card: #FFFDF8;
-  --ink: #232637;
-  --ink-2: #4E5266;
-  --line: rgba(35, 38, 55, 0.14);
-  --blue: #2E58A6;
-  --blue-d: #22457F;
-  --sienna: #B4532A;
+  --bg: #F8F5EE;
+  --surface: #FFFDF8;
+  --surface-2: #EFE9DC;
+  --ink: #1F2233;
+  --ink-2: #3F4357;
+  --line: rgba(31, 34, 51, 0.16);
+  --accent: #2E58A6;
+  --accent-hover: #22457F;
+  --on-accent: #FFFFFF;
   --ochre: #D9A23D;
-  --sap: #6C8A3A;
-  --payne: #34405A;
+  --hl: rgba(217, 162, 61, 0.5);
+  --sienna: #A84B22;
+  --sap: #5E7B2F;
+  --header-bg: rgba(248, 245, 238, 0.92);
+  --reel-bg: #1C2030;
+  --reel-ink: #F3EEE4;
+  --reel-ink-2: #C5C8D5;
+  --code-bg: #E6ECF6;
+  --contact-bg: #2E58A6;
+  --tape-a: rgba(217, 162, 61, 0.55);
+  --tape-b: rgba(46, 88, 166, 0.32);
+  --wash-blend: multiply;
+  --wash-opacity: 1;
+  --b-play-bg: #DFEBCB; --b-play-fg: #36500F;
+  --b-itch-bg: #F6DACB; --b-itch-fg: #84320F;
+  --b-lab-bg: #DAE3F4; --b-lab-fg: #1F4079;
+  --b-off-bg: #E6E2D9; --b-off-fg: #4A4D5E;
+  --b-vid-bg: #1F2233; --b-vid-fg: #F8F5EE;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --hand: "Kalam", "Segoe Print", "Comic Sans MS", cursive;
-  --body: "Hind", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wrap: 1160px;
   --gutter: clamp(20px, 5vw, 56px);
   --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #161925; --surface: #21263A; --surface-2: #2A3047; --ink: #F1ECE2; --ink-2: #C0C3D2; --line: rgba(241, 236, 226, 0.17);
+  --accent: #8FB1F2; --accent-hover: #B3CBF7; --on-accent: #10131F; --ochre: #E5B450; --hl: rgba(229, 180, 80, 0.38); --sienna: #EE9A6E; --sap: #A7C56C;
+  --header-bg: rgba(22, 25, 37, 0.9); --reel-bg: #0D0F17; --reel-ink: #F1ECE2; --reel-ink-2: #C0C3D2; --code-bg: #1B2133; --contact-bg: #22457F;
+  --tape-a: rgba(229, 180, 80, 0.45); --tape-b: rgba(143, 177, 242, 0.35); --wash-blend: screen; --wash-opacity: 0.62;
+  --b-play-bg: rgba(167, 197, 108, 0.2); --b-play-fg: #C4E296; --b-itch-bg: rgba(238, 154, 110, 0.2); --b-itch-fg: #F7B996;
+  --b-lab-bg: rgba(143, 177, 242, 0.2); --b-lab-fg: #BCD1F8; --b-off-bg: rgba(241, 236, 226, 0.1); --b-off-fg: #CDCFD9; --b-vid-bg: #F1ECE2; --b-vid-fg: #161925;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161925; --surface: #21263A; --surface-2: #2A3047; --ink: #F1ECE2; --ink-2: #C0C3D2; --line: rgba(241, 236, 226, 0.17);
+    --accent: #8FB1F2; --accent-hover: #B3CBF7; --on-accent: #10131F; --ochre: #E5B450; --hl: rgba(229, 180, 80, 0.38); --sienna: #EE9A6E; --sap: #A7C56C;
+    --header-bg: rgba(22, 25, 37, 0.9); --reel-bg: #0D0F17; --reel-ink: #F1ECE2; --reel-ink-2: #C0C3D2; --code-bg: #1B2133; --contact-bg: #22457F;
+    --tape-a: rgba(229, 180, 80, 0.45); --tape-b: rgba(143, 177, 242, 0.35); --wash-blend: screen; --wash-opacity: 0.62;
+    --b-play-bg: rgba(167, 197, 108, 0.2); --b-play-fg: #C4E296; --b-itch-bg: rgba(238, 154, 110, 0.2); --b-itch-fg: #F7B996;
+    --b-lab-bg: rgba(143, 177, 242, 0.2); --b-lab-fg: #BCD1F8; --b-off-bg: rgba(241, 236, 226, 0.1); --b-off-fg: #CDCFD9; --b-vid-bg: #F1ECE2; --b-vid-fg: #161925;
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  -webkit-font-smoothing: antialiased;
+  margin: 0; color: var(--ink); background-color: var(--bg); background-image: var(--noise);
+  font-family: var(--body); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  transition: background-color .3s, color .3s;
 }
 img, video { display: block; max-width: 100%; height: auto; }
-a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--blue-d); }
-::selection { background: rgba(217, 162, 61, 0.45); }
-:focus-visible { outline: 2px dashed var(--blue); outline-offset: 4px; border-radius: 4px; }
+a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+::selection { background: var(--hl); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; }
 .skip:focus { left: 8px; }
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* Shared pieces */
 .sk-frame { position: relative; }
 .sk-frame > svg.frame { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); overflow: visible; pointer-events: none; z-index: 2; }
-svg.frame path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; opacity: .9; }
-.hand { font-family: var(--hand); }
+svg.frame path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; opacity: .85; }
 h1, h2, h3 { font-family: var(--hand); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
-h2 { position: relative; font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1; margin: 0 0 14px; isolation: isolate; }
-h2 .swatch { position: absolute; left: -26px; top: -18px; width: 150px; height: 84px; z-index: -1; overflow: visible; }
-.lede { color: var(--ink-2); max-width: 60ch; margin: 0; font-size: 1.1rem; }
+h2 { position: relative; display: inline-block; font-size: clamp(2.3rem, 5.2vw, 3.7rem); line-height: 1.02; margin: 0 0 22px; }
+h2 .uline { position: absolute; left: -4px; right: -10px; bottom: -14px; width: calc(100% + 14px); height: 18px; overflow: visible; pointer-events: none; }
+h2 .uline path { fill: none; stroke: var(--ochre); stroke-width: 7; stroke-linecap: round; opacity: .9; }
+.lede { color: var(--ink-2); max-width: 60ch; margin: 0; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 12px 24px 10px; border: 2px solid var(--ink); border-radius: var(--wobble);
-  font: 600 1.02rem/1.3 var(--body); text-decoration: none; cursor: pointer;
-  background: var(--blue); color: var(--paper); border-color: var(--blue);
-  transition: transform .15s, background-color .15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
+  padding: 12px 24px; border: 2px solid var(--accent); border-radius: var(--wobble);
+  font: 700 1.05rem/1.2 var(--body); text-decoration: none; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); transition: transform .15s, background-color .15s, border-color .15s;
 }
-.btn:hover { background: var(--blue-d); color: var(--paper); transform: rotate(-1deg); }
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); transform: rotate(-1deg) translateY(-1px); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn.ghost:hover { background: rgba(217, 162, 61, 0.22); color: var(--ink); }
+.btn.ghost:hover { background: var(--hl); color: var(--ink); }
 .btn svg { width: 18px; height: 18px; flex: none; }
-section { padding: clamp(72px, 10vw, 128px) 0 0; }
-.head { margin-bottom: clamp(32px, 5vw, 56px); }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 4px; border-radius: 999px; font: 700 .84rem/1.2 var(--body); white-space: nowrap; }
+.badge svg { width: 10px; height: 10px; }
+.badge.k-play { background: var(--b-play-bg); color: var(--b-play-fg); }
+.badge.k-itch { background: var(--b-itch-bg); color: var(--b-itch-fg); }
+.badge.k-lab { background: var(--b-lab-bg); color: var(--b-lab-fg); }
+.badge.k-off { background: var(--b-off-bg); color: var(--b-off-fg); }
+.badge.k-vid { background: var(--b-vid-bg); color: var(--b-vid-fg); }
+section { padding: clamp(72px, 9vw, 120px) 0 0; }
+.band { padding: clamp(72px, 9vw, 116px) 0; margin-top: clamp(72px, 9vw, 120px); }
+.band + section { padding-top: clamp(72px, 9vw, 116px); }
+.head { margin-bottom: clamp(30px, 4.5vw, 52px); }
+
+/* Reveal: content arrives as you reach it, in reading order */
+.js-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+.js-motion .reveal.in { opacity: 1; transform: none; }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 30; background: rgba(248, 245, 238, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
-.site-header.scrolled { border-bottom-color: var(--line); }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--header-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--hand); font-weight: 700; font-size: 1.25rem; line-height: 1; }
 .brand svg { width: 38px; height: 38px; flex: none; }
-.site-nav { display: flex; gap: clamp(14px, 2.6vw, 30px); }
-.site-nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; padding: 6px 0; }
-.site-nav a:hover { color: var(--ink); text-decoration: underline wavy var(--ochre); text-underline-offset: 6px; }
-@media (max-width: 640px) { .brand span { display: none; } .site-nav .opt { display: none; } }
+.brand svg .o { stroke: var(--ink); }
+.right { display: flex; align-items: center; gap: clamp(10px, 2vw, 22px); }
+.site-nav { display: flex; gap: clamp(6px, 1.6vw, 18px); }
+.site-nav a {
+  color: var(--ink-2); text-decoration: none; font-weight: 700; font-size: 1rem; padding: 6px 4px; border-radius: 4px;
+  background-image: linear-gradient(var(--hl), var(--hl)); background-repeat: no-repeat; background-position: 0 88%; background-size: 0% 45%;
+  transition: background-size .35s ease, color .2s;
+}
+.site-nav a:hover { color: var(--ink); }
+.site-nav a.on { color: var(--ink); background-size: 100% 45%; }
+.theme-btn { width: 42px; height: 42px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+.theme-btn:hover { border-color: var(--ink); }
+.theme-btn svg { width: 22px; height: 22px; }
+.theme-btn .sun { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: block; }
+:root[data-theme="dark"] .theme-btn .moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .sun { display: block; } :root:not([data-theme="light"]) .theme-btn .moon { display: none; } }
+.cv-btn { min-height: 40px; padding: 8px 16px; font-size: .95rem; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: var(--ochre); transform-origin: 0 50%; transform: scaleX(0); }
+@media (max-width: 760px) { .brand span, .cv-btn { display: none; } .site-nav .opt { display: none; } }
 
 /* Hero */
-.hero { padding-top: clamp(36px, 6vw, 72px); }
-.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(24px, 5vw, 64px); align-items: end; }
-.hero h1 { font-size: clamp(2.7rem, 8.6vw, 7rem); line-height: .9; margin: 0 0 22px; }
+.hero { padding-top: clamp(34px, 6vw, 72px); }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 7.6vw, 6.4rem); line-height: .92; margin: 0 0 18px; }
 .hero h1 span { display: block; }
-.hero h1 .l2 { color: var(--blue); }
-.hero .lede { font-size: clamp(1.15rem, 1.7vw, 1.3rem); max-width: 40ch; margin-bottom: 28px; }
-.hero .lede strong { color: var(--ink); font-weight: 600; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.note {
-  position: relative; background: var(--card); padding: 26px 24px 20px; transform: rotate(1.6deg);
-  font-family: var(--hand); font-size: 1.15rem; line-height: 1.45; color: var(--ink);
+.hero h1 .l2 { color: var(--accent); }
+.role { margin: 0 0 14px; font-size: clamp(1.3rem, 2.3vw, 1.7rem); font-weight: 700; line-height: 1.3; }
+.role mark { color: var(--ink); background: linear-gradient(transparent 52%, var(--hl) 52%) no-repeat 0 0 / 100% 100%; padding: 0 2px; }
+.js-motion .role mark { background-size: 0% 100%; animation: sweep .9s .5s cubic-bezier(.4, .1, .2, 1) forwards; }
+@keyframes sweep { to { background-size: 100% 100%; } }
+.hero .lede { max-width: 46ch; margin-bottom: 22px; }
+.chips { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { padding: 7px 14px 6px; border: 1.5px solid var(--ink); border-radius: var(--wobble); background: var(--surface); font-size: 1rem; color: var(--ink-2); }
+.chips b { color: var(--ink); }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.cta .plain { font-weight: 700; }
+.polaroid { position: relative; margin: 0; background: var(--surface); padding: 12px 12px 46px; width: clamp(210px, 22vw, 270px); transform: rotate(2.5deg); }
+.polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; z-index: 3; transform: rotate(-3deg); background: var(--tape-b); clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 10%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 100%, 12% 90%, 6% 100%, 0 92%); }
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font-family: var(--hand); font-size: 1.15rem; }
+@media (max-width: 820px) {
+  .hero-top { grid-template-columns: 1fr; }
+  .polaroid { width: 190px; justify-self: start; margin-left: 8px; transform: rotate(-2deg); }
 }
-.note::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: rgba(46, 88, 166, 0.28); transform: rotate(-3deg); clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 10%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 100%, 12% 90%, 6% 100%, 0 92%); }
-.note dl { margin: 0; }
-.note dt { font-weight: 700; color: var(--sienna); font-size: 1rem; }
-.note dd { margin: 0 0 10px; }
-.note dd:last-child { margin-bottom: 0; }
-@media (max-width: 860px) { .hero-top { grid-template-columns: 1fr; } .note { max-width: 360px; transform: rotate(-1deg); margin-top: 8px; } }
 
-.street-wrap { position: relative; margin-top: clamp(20px, 4vw, 40px); }
-.street-hint { display: flex; align-items: flex-end; gap: 6px; font-family: var(--hand); font-size: 1.15rem; color: var(--sienna); margin: 0 0 -6px; position: relative; z-index: 2; }
+.street-wrap { position: relative; margin-top: clamp(26px, 4vw, 44px); }
+.street-hint { display: flex; align-items: flex-end; gap: 6px; font-family: var(--hand); font-size: 1.2rem; color: var(--sienna); margin: 0 0 -6px; position: relative; z-index: 2; }
 .street-hint svg { width: 58px; height: 46px; flex: none; transform: translateY(14px); }
+.street-hint svg path { stroke: var(--sienna); }
 .street-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .street-scroll::-webkit-scrollbar { display: none; }
 #street { display: block; width: 100%; min-width: 980px; height: auto; }
 #street .ink path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #street .ink path.thin { stroke-width: 1.1; opacity: .85; }
 #street .ink path.faint { stroke-width: .9; opacity: .55; }
-#street .washes { mix-blend-mode: multiply; }
-#street .sign { cursor: pointer; }
-#street .sign:focus-visible { outline: none; }
-#street .sign text { font-family: var(--hand); font-weight: 700; fill: var(--ink); pointer-events: none; }
+#street .washes { mix-blend-mode: var(--wash-blend); opacity: var(--wash-opacity); }
+#street .sign, #street .poster, #street .auto { cursor: pointer; }
+#street .sign:focus-visible, #street .poster:focus-visible, #street .auto:focus-visible { outline: none; }
+#street .sign text, #street .auto text { font-family: var(--hand); font-weight: 700; fill: var(--ink); pointer-events: none; }
 #street .sign .small { font-weight: 400; }
-#street.pre .washes, #street.pre .sign text { opacity: 0; }
-#street.drawing .washes { transition: opacity 1s ease 1.4s; }
-#street.drawing .sign text { transition: opacity .8s ease 1s; }
-#street .sign .hit { fill: transparent; pointer-events: all; }
+#street .hit { fill: transparent; pointer-events: all; }
 #street .signs .bg { fill: var(--ochre); opacity: 0; transition: opacity .15s; }
+#street .poster .card-bg { fill: var(--surface); }
+#street .poster .pframe { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; }
+#street .poster .tape { fill: var(--tape-a); }
+#street .poster image { transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+#street .poster:hover image, #street .poster:focus-visible image { transform: scale(1.06); }
+#street.pre .washes, #street.pre .sign text, #street.pre .poster, #street.pre .auto text { opacity: 0; }
+#street.drawing .washes { transition: opacity 1s ease 1.4s; }
+#street.drawing .sign text, #street.drawing .auto text { transition: opacity .8s ease 1s; }
+#street.drawing .poster { transition: opacity .8s ease 1.6s; }
 @media (min-width: 981px) { .street-hint { margin-left: var(--gutter); } }
 @media (max-width: 980px) { .street-hint { padding: 0 var(--gutter); } }
 
-/* Reel */
-.reel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(22px, 3vw, 36px) clamp(18px, 2.4vw, 30px); }
+/* Jump tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 26px); margin-top: clamp(28px, 4vw, 44px); }
+.tile {
+  position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px 18px 18px; text-decoration: none; color: var(--ink);
+  background: var(--surface); transition: transform .2s;
+}
+.tile:hover { color: var(--ink); transform: translateY(-4px) rotate(-.6deg); }
+.tile .ico { position: relative; width: 58px; height: 58px; margin-bottom: 8px; }
+.tile .ico .blob { position: absolute; inset: -4px -8px; width: calc(100% + 16px); height: calc(100% + 8px); overflow: visible; }
+.tile .ico svg.i { position: relative; width: 58px; height: 58px; }
+.tile .ico svg.i path, .tile .ico svg.i circle, .tile .ico svg.i rect { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tile b { font-size: 1.15rem; line-height: 1.25; }
+.tile span { color: var(--ink-2); font-size: .98rem; line-height: 1.4; }
+.tile:hover b { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Reel band */
+.band-reel { background: var(--reel-bg); color: var(--reel-ink); }
+.band-reel h2 { color: var(--reel-ink); }
+.band-reel .lede { color: var(--reel-ink-2); }
+.band-reel svg.frame path { stroke: var(--reel-ink); opacity: .7; }
+.reel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(26px, 3vw, 38px) clamp(18px, 2.4vw, 30px); }
 .clip { margin: 0; }
 .clip.feature { grid-column: 1 / span 8; }
-.clip.phone { grid-column: 9 / span 4; grid-row: 1; display: flex; flex-direction: column; }
+.clip.phone { grid-column: 9 / span 4; grid-row: 1; }
 .clip.small { grid-column: span 4; }
-.screen { background: var(--ink); aspect-ratio: 1920 / 1028; }
-.screen video { width: 100%; height: 100%; object-fit: cover; background: var(--ink); }
+.screen { position: relative; background: #000; aspect-ratio: 1920 / 1028; }
+.screen video { width: 100%; height: 100%; object-fit: cover; background: #000; }
 .phone .screen { aspect-ratio: auto; height: clamp(300px, 30vw, 372px); background: transparent; display: flex; justify-content: center; }
-.phone .screen .device { position: relative; height: 100%; aspect-ratio: 1080 / 2340; max-height: 100%; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); }
-.phone .screen video { object-fit: cover; }
-.play {
-  position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer;
-  background: transparent; display: grid; place-items: center;
-}
-.play svg { width: clamp(64px, 9vw, 96px); height: auto; transition: transform .15s; overflow: visible; }
-.play:hover svg { transform: scale(1.07) rotate(-4deg); }
+.phone .screen .device { position: relative; height: 100%; aspect-ratio: 1080 / 2340; border: 3px solid var(--reel-ink); border-radius: 18px; overflow: hidden; background: #000; }
+.play { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: linear-gradient(to top, rgba(0, 0, 0, 0.35), transparent 45%); display: grid; place-items: center; }
+.play svg { width: clamp(66px, 9vw, 96px); height: auto; overflow: visible; transition: transform .15s; }
+.play:hover svg { transform: scale(1.08) rotate(-4deg); }
 .play[hidden] { display: none; }
 .clip figcaption { margin-top: 14px; }
-.clip figcaption b { display: block; font-family: var(--hand); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
-.clip figcaption span { color: var(--ink-2); font-size: .98rem; }
+.clip figcaption b { display: block; font-size: 1.15rem; line-height: 1.3; color: var(--reel-ink); }
+.clip figcaption span { color: var(--reel-ink-2); font-size: 1rem; }
 @media (max-width: 860px) {
   .clip.feature, .clip.small { grid-column: 1 / -1; }
   .clip.phone { grid-column: 1 / -1; grid-row: auto; }
@@ -160,156 +258,151 @@ section { padding: clamp(72px, 10vw, 128px) 0 0; }
 }
 
 /* Work */
-.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-.company { font-family: var(--hand); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; margin: 18px 0 10px; color: var(--sienna); }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.company { font-family: var(--hand); font-weight: 700; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1; margin: 6px 0 12px; color: var(--sienna); }
 .work p.body { color: var(--ink-2); max-width: 46ch; margin: 0; }
 .shipped { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); }
-.shipped li { text-align: center; }
-.shipped li:nth-child(1) { transform: rotate(-3deg); }
-.shipped li:nth-child(2) { transform: rotate(2deg) translateY(14px); }
-.shipped li:nth-child(3) { transform: rotate(-1deg); }
-.sticker { display: block; background: var(--card); padding: 10px 10px 14px; text-decoration: none; color: var(--ink); }
+.shipped li:nth-child(1) .sticker { transform: rotate(-2.5deg); }
+.shipped li:nth-child(2) .sticker { transform: rotate(1.6deg) translateY(12px); }
+.shipped li:nth-child(3) .sticker { transform: rotate(-1deg); }
+.sticker { display: block; background: var(--surface); padding: 10px 10px 14px; text-decoration: none; color: var(--ink); text-align: center; transition: transform .2s; }
+.sticker:hover { transform: rotate(0) translateY(-4px) !important; color: var(--ink); }
 .sticker img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20%; }
-.sticker b { display: block; margin-top: 10px; font-family: var(--hand); font-size: 1.15rem; line-height: 1.2; }
-.sticker span { font-size: .88rem; color: var(--blue); font-weight: 500; }
-.sticker:hover span { text-decoration: underline; }
+.sticker b { display: block; margin: 10px 0 6px; font-size: 1.05rem; line-height: 1.25; }
 @media (max-width: 820px) { .work { grid-template-columns: 1fr; } }
-
-/* Tribal Warfare */
-.tribal-card { position: relative; isolation: isolate; color: var(--paper); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(36px, 6vw, 72px) clamp(28px, 5vw, 64px); }
-.tribal-card > svg.bgwash { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
-.tribal-card h2 { color: var(--paper); }
-.tribal-card p { color: rgba(248, 245, 238, 0.86); max-width: 44ch; margin: 0 0 18px; }
-.tribal-card .status { display: inline-block; font-family: var(--hand); font-size: 1.15rem; color: var(--ochre); margin-bottom: 10px; }
-.tribal-card .btn { background: var(--ochre); border-color: var(--ochre); color: var(--ink); }
-.tribal-card .btn:hover { background: #E7B556; color: var(--ink); }
-.tribal-card .small { font-size: .95rem; margin-top: 14px; }
-.emblem { width: 100%; max-width: 440px; justify-self: center; overflow: visible; }
-.emblem path.chalk { fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 820px) { .tribal-card { grid-template-columns: 1fr; } .emblem { max-width: 320px; order: -1; } }
+@media (max-width: 560px) { .sticker .badge { display: none; } .sticker b { font-size: .95rem; margin-bottom: 0; } }
 
 /* Games */
-.games-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(32px, 5vw, 52px); }
+.games-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; margin-bottom: clamp(32px, 5vw, 52px); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters button { font: 500 .98rem/1 var(--body); color: var(--ink-2); cursor: pointer; background: transparent; border: 1.5px solid var(--line); border-radius: var(--wobble); padding: 10px 16px 8px; transition: color .15s, border-color .15s, background-color .15s; }
+.filters button { font: 700 .98rem/1 var(--body); color: var(--ink-2); cursor: pointer; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--wobble); padding: 11px 16px 10px; transition: color .15s, border-color .15s, background-color .15s; }
 .filters button:hover { color: var(--ink); border-color: var(--ink); }
-.filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); background: rgba(217, 162, 61, 0.3); }
-.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(30px, 4vw, 48px) clamp(22px, 3vw, 40px); }
+.filters button[aria-pressed="true"] { color: var(--bg); border-color: var(--ink); background: var(--ink); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(30px, 4vw, 46px) clamp(22px, 3vw, 38px); }
 .grid li[hidden] { display: none; }
-.grid li:nth-child(3n+1) .card { transform: rotate(-1.2deg); }
-.grid li:nth-child(3n+2) .card { transform: rotate(.8deg); }
-.grid li:nth-child(3n) .card { transform: rotate(-.4deg); }
-.card {
-  position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; cursor: pointer;
-  background: var(--card); color: inherit; font: inherit; border: 0; padding: 12px 12px 18px;
-  transition: transform .2s;
-}
-.grid li .card:hover, .grid li .card:focus-visible { transform: rotate(0) translateY(-4px); }
-.card::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 24px; margin-left: -42px; z-index: 3; transform: rotate(-4deg); background: rgba(217, 162, 61, 0.5); clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 10%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 100%, 12% 90%, 6% 100%, 0 92%); }
-.grid li:nth-child(2n) .card::before { background: rgba(46, 88, 166, 0.3); transform: rotate(3deg); }
-.media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #EFE9DC; }
+.grid li.wide { grid-column: span 2; }
+.grid li.wide .media { aspect-ratio: 8 / 3; }
+.grid li:nth-child(3n+1) .card { transform: rotate(-.7deg); }
+.grid li:nth-child(3n+2) .card { transform: rotate(.5deg); }
+.grid li:nth-child(3n) .card { transform: rotate(-.25deg); }
+.card { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; cursor: pointer; background: var(--surface); color: inherit; font: inherit; border: 0; padding: 12px 12px 18px; transition: transform .2s; }
+.grid li .card:hover, .grid li .card:focus-visible { transform: rotate(0) translateY(-5px); }
+.card::before { content: ""; position: absolute; top: -11px; left: 50%; width: 84px; height: 24px; margin-left: -42px; z-index: 3; transform: rotate(-4deg); background: var(--tape-a); clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 10%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 100%, 12% 90%, 6% 100%, 0 92%); }
+.grid li:nth-child(2n) .card::before { background: var(--tape-b); transform: rotate(3deg); }
+.media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
 .media > img.cover { width: 100%; height: 100%; object-fit: cover; }
 .media .blob { position: absolute; inset: 4% 6%; width: 88%; height: 92%; overflow: visible; }
-.media.icon img.fg { position: absolute; left: 50%; top: 50%; width: 52%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-3deg); border-radius: 22%; object-fit: cover; box-shadow: 3px 4px 0 rgba(35, 38, 55, 0.85); }
+.media.icon img.fg { position: absolute; left: 50%; top: 50%; width: 52%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-3deg); border-radius: 22%; object-fit: cover; box-shadow: 3px 4px 0 var(--ink); }
 .media.tall img.fg { position: absolute; left: 50%; top: 7%; height: 86%; width: auto; aspect-ratio: 1080 / 2340; transform: translateX(-50%) rotate(2deg); border: 3px solid var(--ink); border-radius: 12px; object-fit: cover; }
-.card .t { display: block; margin-top: 16px; font-family: var(--hand); font-weight: 700; font-size: 1.4rem; line-height: 1.15; }
-.card .b { display: block; margin-top: 6px; color: var(--ink-2); font-size: .98rem; line-height: 1.5; }
-.card .tag { display: inline-block; align-self: flex-start; margin-top: auto; padding-top: 12px; font-family: var(--hand); font-size: 1.05rem; color: var(--sienna); }
-.card .tag.vid { color: var(--blue); }
+.card .t { display: block; margin-top: 16px; font-family: var(--hand); font-weight: 700; font-size: 1.45rem; line-height: 1.15; }
+.card .b { display: block; margin: 6px 0 14px; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.card .badges { margin-top: auto; }
 @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
+  .grid { gap: 26px 14px; }
   .card { padding: 8px 8px 12px; }
-  .card .t { font-size: 1.08rem; margin-top: 10px; }
+  .card .t { font-size: 1.12rem; margin-top: 10px; }
   .card .b { display: none; }
-  .card .tag { font-size: .92rem; padding-top: 6px; }
+  .card .badges { margin-top: 8px; }
+  .card .badge { font-size: .76rem; padding: 4px 8px 3px; }
   .card::before { width: 60px; margin-left: -30px; height: 20px; top: -9px; }
 }
 
-/* Code */
+/* Tribal Warfare */
+.tribal-card { position: relative; isolation: isolate; color: #F8F5EE; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(36px, 6vw, 72px) clamp(28px, 5vw, 64px); }
+.tribal-card > svg.bgwash { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.tribal-card h2 { color: #F8F5EE; }
+.tribal-card p { color: rgba(248, 245, 238, 0.9); max-width: 44ch; margin: 0 0 18px; }
+.tribal-card .soon { display: inline-block; margin-bottom: 14px; padding: 5px 12px 4px; border-radius: 999px; background: #E5B450; color: #1F2233; font-weight: 700; font-size: .9rem; }
+.tribal-card .btn { background: #E5B450; border-color: #E5B450; color: #1F2233; }
+.tribal-card .btn:hover { background: #F0C46A; border-color: #F0C46A; color: #1F2233; }
+.tribal-card .small { font-size: 1rem; margin-top: 14px; }
+.emblem { width: 100%; max-width: 440px; justify-self: center; overflow: visible; }
+.emblem path.chalk { fill: none; stroke: #F8F5EE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 820px) { .tribal-card { grid-template-columns: 1fr; } .emblem { max-width: 320px; order: -1; } }
+
+/* Code band */
+.band-code { background: var(--code-bg); }
 .repos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 3vw, 36px); }
-.repo {
-  position: relative; padding: 46px 26px 22px; display: flex; flex-direction: column;
-  background-color: var(--card);
-  background-image: linear-gradient(to bottom, transparent 33px, rgba(180, 83, 42, 0.55) 33px, rgba(180, 83, 42, 0.55) 35px, transparent 35px), repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(46, 88, 166, 0.16) 27px, rgba(46, 88, 166, 0.16) 28px);
-  background-position: 0 0, 0 35px;
-}
-.repos li:nth-child(odd) .repo { transform: rotate(-.6deg); }
-.repos li:nth-child(even) .repo { transform: rotate(.5deg); }
-.repo h3 { position: absolute; top: 2px; left: 26px; margin: 0; font-size: 1.35rem; line-height: 1.5; }
-.repo p { margin: 0 0 14px; line-height: 28px; }
-.repo .meta { color: var(--ink-2); font-size: .95rem; margin-top: auto; margin-bottom: 6px; }
-.repo a { font-weight: 600; }
+.repo { position: relative; padding: 50px 26px 24px; display: flex; flex-direction: column; height: 100%; background: var(--surface); }
+.repo::before { content: ""; position: absolute; left: 0; right: 0; top: 38px; height: 2px; background: var(--sienna); opacity: .6; }
+.repos li:nth-child(odd) .repo { transform: rotate(-.5deg); }
+.repos li:nth-child(even) .repo { transform: rotate(.4deg); }
+.repo h3 { position: absolute; top: 4px; left: 26px; margin: 0; font-size: 1.4rem; line-height: 1.5; }
+.repo p { margin: 0 0 14px; }
+.repo .meta { color: var(--ink-2); font-size: .95rem; margin-top: auto; margin-bottom: 8px; }
+.repo a { font-weight: 700; }
 @media (max-width: 760px) { .repos { grid-template-columns: 1fr; } }
-.systems-block { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 80px); margin-top: clamp(56px, 8vw, 96px); align-items: start; }
-.systems-block h3 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.05; margin: 0 0 12px; }
+.systems-block { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 80px); margin-top: clamp(56px, 8vw, 92px); align-items: start; }
+.systems-block h3 { font-size: clamp(1.8rem, 3.6vw, 2.4rem); line-height: 1.05; margin: 0 0 12px; }
 .tools { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; margin: 22px 0 0; }
-.tools li { font-family: var(--hand); font-size: 1.1rem; padding: 4px 14px 2px; border: 1.5px solid var(--ink); border-radius: var(--wobble); background: var(--card); }
+.tools li { font-weight: 700; font-size: .98rem; padding: 6px 14px 5px; border: 1.5px solid var(--ink); border-radius: var(--wobble); background: var(--surface); }
 .systems { list-style: none; margin: 0; padding: 0; }
 .systems li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 12px; padding: 14px 0; border-bottom: 1.5px dashed var(--line); }
 .systems li svg { width: 26px; height: 26px; margin-top: 2px; overflow: visible; }
-.systems li svg path { fill: none; stroke: var(--sienna); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.systems strong { font-weight: 600; font-size: 1.08rem; display: block; }
-.systems span { color: var(--ink-2); font-size: .98rem; }
-.systems button { all: unset; cursor: pointer; color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.systems button:hover { color: var(--blue-d); }
-.systems button:focus-visible { outline: 2px dashed var(--blue); outline-offset: 3px; }
+.systems li svg path { fill: none; stroke: var(--sienna); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.systems strong { font-weight: 700; display: block; }
+.systems span { color: var(--ink-2); font-size: 1rem; }
+.systems button { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; font-weight: 700; }
+.systems button:hover { color: var(--accent-hover); }
+.systems button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 820px) { .systems-block { grid-template-columns: 1fr; } }
 
 /* About */
-.about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
-.polaroid { position: relative; background: var(--card); padding: 12px 12px 44px; width: clamp(200px, 24vw, 280px); transform: rotate(-3deg); }
-.polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; z-index: 3; transform: rotate(2deg); background: rgba(108, 138, 58, 0.42); clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 10%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 100%, 12% 90%, 6% 100%, 0 92%); }
-.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(.92) contrast(1.02); }
-.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: var(--hand); font-size: 1.1rem; }
-.about-copy p { color: var(--ink-2); max-width: 62ch; margin: 0 0 16px; }
-.about-copy p.first { color: var(--ink); font-size: 1.22rem; }
-.facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 30px 0; padding: 0; max-width: 720px; }
-.facts li { border-top: 2px solid var(--ink); padding-top: 10px; }
-.facts b { display: block; font-family: var(--hand); font-size: 1.2rem; line-height: 1.3; }
-.facts span { color: var(--ink-2); font-size: .96rem; }
-@media (max-width: 720px) { .about { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; gap: 14px; } .polaroid { margin-left: 8px; } }
+.about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.about p { color: var(--ink-2); max-width: 62ch; margin: 0 0 16px; }
+.about p.first { color: var(--ink); font-size: 1.25rem; }
+.facts { list-style: none; display: grid; gap: 18px; margin: 0; padding: 0; }
+.facts li { border-left: 4px solid var(--ochre); padding: 2px 0 2px 16px; }
+.facts b { display: block; font-size: 1.1rem; }
+.facts span { color: var(--ink-2); }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 
-/* Contact */
-.contact h2 { font-size: clamp(2.6rem, 8vw, 6rem); max-width: 14ch; }
-.contact .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 34px; }
+/* Contact band */
+.band-contact { background: var(--contact-bg); color: #FFFFFF; margin-bottom: 0; }
+.band-contact h2 { color: #FFFFFF; font-size: clamp(2.5rem, 6.4vw, 4.8rem); }
+.band-contact h2 .uline path { stroke: #E5B450; }
+.band-contact .lede { color: rgba(255, 255, 255, 0.9); }
+.band-contact .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 32px; }
+.band-contact .btn { background: #E5B450; border-color: #E5B450; color: #1F2233; }
+.band-contact .btn:hover { background: #F0C46A; border-color: #F0C46A; color: #1F2233; }
+.band-contact .btn.ghost { background: transparent; border-color: #FFFFFF; color: #FFFFFF; }
+.band-contact .btn.ghost:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
 .links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding: 0; }
-.links a { font-weight: 500; }
-footer { margin-top: clamp(72px, 10vw, 120px); padding: 26px 0 40px; border-top: 1.5px dashed var(--line); color: var(--ink-2); font-size: .95rem; }
+.links a { color: #FFFFFF; font-weight: 700; }
+.links a:hover { color: #F0C46A; }
+.band-contact :focus-visible { outline-color: #F0C46A; }
+footer { padding: 26px 0 40px; color: var(--ink-2); font-size: 1rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
 /* Dialog */
-dialog { width: min(1000px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; background: var(--card); color: var(--ink); overflow: auto; }
-dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
-@media (prefers-reduced-motion: no-preference) {
-  dialog[open] { animation: pop .22s cubic-bezier(.2, .9, .3, 1.15); }
-}
+dialog { width: min(1000px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; background: var(--surface); color: var(--ink); overflow: auto; }
+dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
+@media (prefers-reduced-motion: no-preference) { dialog[open] { animation: pop .22s cubic-bezier(.2, .9, .3, 1.15); } }
 @keyframes pop { from { opacity: 0; transform: translateY(14px) rotate(-1deg); } to { opacity: 1; transform: none; } }
 .dlg { padding: clamp(22px, 4vw, 40px); }
 .dlg-top { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 22px; }
 .dlg-top img { width: 64px; height: 64px; border-radius: 22%; object-fit: cover; flex: none; }
-.dlg-top h3 { font-size: clamp(1.8rem, 4.4vw, 2.6rem); line-height: 1.05; margin: 0 0 4px; }
-.dlg-top .tag { font-family: var(--hand); color: var(--sienna); font-size: 1.1rem; }
+.dlg-top h3 { font-size: clamp(1.8rem, 4.4vw, 2.6rem); line-height: 1.05; margin: 0 0 8px; }
 .close { margin-left: auto; flex: none; width: 46px; height: 46px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; color: var(--ink); }
 .close svg { width: 30px; height: 30px; overflow: visible; }
-.close:hover svg { transform: rotate(8deg); }
 .dlg-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
 .dlg-videos > div:first-child { grid-column: 1 / -1; }
+.dlg-videos video { width: 100%; max-height: 62vh; background: #000; }
+.dlg-videos .cap { font-weight: 700; margin-top: 6px; font-size: 1rem; }
 @media (max-width: 640px) { .dlg-videos { grid-template-columns: 1fr; } }
-.dlg-videos video { width: 100%; max-height: 62vh; background: var(--ink); }
-.dlg-videos .cap { font-family: var(--hand); font-size: 1.1rem; margin-top: 6px; }
 .gallery { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 16px; }
-.gallery img { width: auto; height: auto; max-height: clamp(220px, 44vh, 420px); max-width: 82vw; scroll-snap-align: start; flex: none; border: 3px solid var(--card); outline: 1.5px solid var(--ink); background: #EFE9DC; }
+.gallery img { width: auto; height: auto; max-height: clamp(220px, 44vh, 420px); max-width: 82vw; scroll-snap-align: start; flex: none; border: 3px solid var(--surface); outline: 1.5px solid var(--ink); background: var(--surface-2); }
 .dlg-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; margin-top: 18px; }
 .dlg-body p { color: var(--ink-2); margin: 0 0 12px; max-width: 60ch; }
 .dlg-body ul { margin: 0; padding-left: 22px; color: var(--ink-2); }
 .dlg-body li { margin-bottom: 6px; }
 .dlg-body li::marker { color: var(--sienna); }
 .dlg-side { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.dlg-side .built { font-family: var(--hand); font-size: 1.1rem; color: var(--ink); margin: 4px 0 0; }
+.dlg-side .built { color: var(--ink-2); margin: 4px 0 0; }
 @media (max-width: 700px) { .dlg-body { grid-template-columns: 1fr; } }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -335,50 +428,82 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
 <header class="site-header" id="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Shivanagouda L., back to top">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5c9.6-.6 16.8 7.2 16.2 16.4-.6 9.5-8.4 16.6-17 16-8.8-.6-15.4-8-15-16.8C4.6 10.6 11.6 4.2 22 3.2" fill="none" stroke="#232637" stroke-width="2" stroke-linecap="round"/><path d="M15 13 L28 20 L15 27 Z" fill="#2E58A6"/><path d="M14.5 12.5 L28.5 20.2 L15 27.6 L14.6 12" fill="none" stroke="#232637" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="o" d="M20 3.5c9.6-.6 16.8 7.2 16.2 16.4-.6 9.5-8.4 16.6-17 16-8.8-.6-15.4-8-15-16.8C4.6 10.6 11.6 4.2 22 3.2" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M15 13 L28 20 L15 27 Z" fill="#D9A23D"/><path class="o" d="M14.5 12.5 L28.5 20.2 L15 27.6 L14.6 12" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
       <span>Shivanagouda L.</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="#reel">Reel</a>
-      <a href="#games">Games</a>
-      <a href="#code" class="opt">Code</a>
-      <a href="#about" class="opt">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="right">
+      <nav class="site-nav" aria-label="Main">
+        <a href="#reel">Reel</a>
+        <a href="#work" class="opt">Work</a>
+        <a href="#games">Games</a>
+        <a href="#code" class="opt">Code</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.6 8.6 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn cv-btn" href="https://ebb8c3c4-c061-480a-b80f-6ccabb6e0807.usrfiles.com/ugd/dc4efa_d76c09e4401145658bf127a1fc898909.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
   </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" id="hero" aria-labelledby="hero-title">
     <div class="wrap hero-top">
       <div>
         <h1 id="hero-title"><span>Shivanagouda</span><span class="l2">Linganagoudra</span></h1>
-        <p class="lede"><strong>Gameplay programmer and game designer.</strong> I build games in Unity and C#, from relaxing merge puzzles to free-flow melee combat. Right now I make mobile games at Amgo Games.</p>
+        <p class="role"><mark>Gameplay programmer</mark> working in Unity and C#</p>
+        <p class="lede">I build games from relaxing merge puzzles to free-flow melee combat. Right now I make mobile games at Amgo Games.</p>
+        <ul class="chips" aria-label="At a glance">
+          <li><b>3+ years</b> of Unity and C#</li>
+          <li><b>3 games</b> on Google Play</li>
+          <li><b>4 projects</b> open-sourced on GitHub</li>
+        </ul>
         <div class="cta">
           <a class="btn" href="#reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="currentColor"/></svg>Watch my gameplay</a>
           <a class="btn ghost" href="https://ebb8c3c4-c061-480a-b80f-6ccabb6e0807.usrfiles.com/ugd/dc4efa_d76c09e4401145658bf127a1fc898909.pdf" target="_blank" rel="noopener">Download my CV</a>
+          <a class="plain" href="mailto:slinganagoudra@gmail.com">Email me</a>
         </div>
       </div>
-      <aside class="note" aria-label="At a glance">
-        <dl>
-          <dt>Working at</dt><dd>Amgo Games, making mobile games</dd>
-          <dt>Next release</dt><dd><a href="#tribal">Tribal Warfare</a>, coming to Google Play</dd>
-          <dt>Tools</dt><dd>Unity, C#, PlayFab, Mirror, Blender</dd>
-        </dl>
-      </aside>
+      <figure class="polaroid sk-frame">
+        <img src="https://static.wixstatic.com/media/dc4efa_8f4da4d08b454f0d8f9b25cfd04aeb13~mv2.jpg/v1/fill/w_540,h_540,al_c,q_85,enc_auto/profile.jpg" width="540" height="540" alt="Portrait of Shivanagouda Linganagoudra">
+        <figcaption>That's me</figcaption>
+      </figure>
     </div>
     <div class="street-wrap">
-      <p class="street-hint"><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M6 6 C 10 26, 24 38, 46 40" fill="none" stroke="#B4532A" stroke-width="2.2" stroke-linecap="round"/><path d="M36 33 L47 40.5 L37 46" fill="none" stroke="#B4532A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every sign on this street is one of my games. Tap one.</p>
+      <p class="street-hint"><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M6 6 C 10 26, 24 38, 46 40" fill="none" stroke-width="2.2" stroke-linecap="round"/><path d="M36 33 L47 40.5 L37 46" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every sign, poster and the auto on this street is one of my games. Tap one.</p>
       <div class="street-scroll" id="street-scroll">
-        <svg id="street" viewBox="0 0 1400 560" role="group" aria-label="Ink and watercolour sketch of a street. Each shop sign opens one of my games."></svg>
+        <svg id="street" viewBox="0 0 1400 560" role="group" aria-label="Ink and watercolour sketch of a street. Shop signs, posters and an auto-rickshaw each open one of my games."></svg>
       </div>
     </div>
+    <nav class="wrap" aria-label="Jump to a section">
+      <div class="tiles">
+        <a class="tile sk-frame reveal" href="#reel">
+          <span class="ico"><svg class="blob" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><use href="#blob" fill="#D9A23D" fill-opacity=".55" filter="url(#wc)"/></svg><svg class="i" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c10.8-.4 19.4 8.2 19 18.8-.4 10.6-9 18.6-19.4 18.2C13 41.6 4.8 33 5.2 22.6 5.6 12.4 14 4.4 26.6 5"/><path d="M19.5 15.5 L33 24 L19.5 32.5 Z"/></svg></span>
+          <b>Watch gameplay</b><span>5 videos: combat, a boss fight and prototypes</span>
+        </a>
+        <a class="tile sk-frame reveal" href="#games">
+          <span class="ico"><svg class="blob" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><use href="#blob" fill="#4A72B8" fill-opacity=".45" filter="url(#wc)"/></svg><svg class="i" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 14 C 8 14, 5 22, 5 30 C 5 36, 9 38, 12.5 35 L 17 31 H 31 L 35.5 35 C 39 38, 43 36, 43 30 C 43 22, 40 14, 34 14 Z"/><path d="M14 20 V 27 M10.5 23.5 H 17.5"/><circle cx="31" cy="21" r="1.6"/><circle cx="35" cy="25.5" r="1.6"/></svg></span>
+          <b>Play my games</b><span>10 games, 3 of them on Google Play</span>
+        </a>
+        <a class="tile sk-frame reveal" href="#code">
+          <span class="ico"><svg class="blob" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><use href="#blob" fill="#7C9A45" fill-opacity=".5" filter="url(#wc)"/></svg><svg class="i" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 9 C 11 9, 14 21, 7.5 24 C 14 27, 11 39, 18 39"/><path d="M30 9 C 37 9, 34 21, 40.5 24 C 34 27, 37 39, 30 39"/><path d="M26.5 14 L 21.5 34"/></svg></span>
+          <b>Read my code</b><span>Unity packages and simulations on GitHub</span>
+        </a>
+        <a class="tile sk-frame reveal" href="#contact">
+          <span class="ico"><svg class="blob" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><use href="#blob" fill="#C0673A" fill-opacity=".45" filter="url(#wc)"/></svg><svg class="i" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 13.5 L 41 12.5 L 41.5 36 L 6.5 36.5 Z"/><path d="M7.5 14 L 24 27 L 40.5 13"/></svg></span>
+          <b>Get in touch</b><span>Email, LinkedIn or my CV</span>
+        </a>
+      </div>
+    </nav>
   </section>
 
-  <section id="reel" aria-labelledby="reel-title">
+  <section class="band band-reel" id="reel" aria-labelledby="reel-title">
     <div class="wrap">
       <div class="head">
-        <h2 id="reel-title"><svg class="swatch" viewBox="0 0 200 110" aria-hidden="true"><use href="#blob" fill="#D9A23D" fill-opacity=".5" filter="url(#wc)"/></svg>Gameplay reel</h2>
+        <h2 id="reel-title">Gameplay reel</h2>
         <p class="lede">Captures from my prototypes and tech demos. Press play on any of them.</p>
       </div>
       <div class="reel" id="reel-grid"></div>
@@ -388,31 +513,15 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
   <section id="work" aria-labelledby="work-title">
     <div class="wrap work">
       <div>
-        <h2 id="work-title"><svg class="swatch" viewBox="0 0 200 110" aria-hidden="true"><use href="#blob" fill="#2E58A6" fill-opacity=".32" filter="url(#wc)"/></svg>Where I work</h2>
+        <h2 id="work-title">Where I work</h2>
         <p class="company">Amgo Games</p>
         <p class="body">I make casual mobile games at Amgo Games. These titles are live on Google Play under MeeMee Games, an Amgo Games studio.</p>
       </div>
       <ul class="shipped">
-        <li><a class="sticker sk-frame" href="https://play.google.com/store/apps/details?id=com.meemeegames.liquidpaint" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/dc4efa_c4016671e3e44e68b0deb796c071432d~mv2.png/v1/fill/w_360,h_360,al_c,q_85,enc_auto/liquid-painting.png" width="360" height="360" alt="" loading="lazy"><b>Liquid Painting</b><span>Google Play</span></a></li>
-        <li><a class="sticker sk-frame" href="https://play.google.com/store/apps/details?id=com.meemeegames.getwool" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/dc4efa_3bfe868df6ba4856b958262465c775ec~mv2.png/v1/fill/w_360,h_360,al_c,q_85,enc_auto/get-wooled.png" width="360" height="360" alt="" loading="lazy"><b>Get Wooled</b><span>Google Play</span></a></li>
-        <li><a class="sticker sk-frame" href="https://play.google.com/store/apps/details?id=com.meemeegames.yarncraze" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/dc4efa_0dea332103664334a0110c0917049a89~mv2.png/v1/fill/w_360,h_360,al_c,q_85,enc_auto/yarn-craze.png" width="360" height="360" alt="" loading="lazy"><b>Yarn Craze</b><span>Google Play</span></a></li>
+        <li class="reveal"><a class="sticker sk-frame" href="https://play.google.com/store/apps/details?id=com.meemeegames.liquidpaint" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/dc4efa_c4016671e3e44e68b0deb796c071432d~mv2.png/v1/fill/w_360,h_360,al_c,q_85,enc_auto/liquid-painting.png" width="360" height="360" alt="" loading="lazy"><b>Liquid Painting</b><span class="badge k-play">Google Play</span></a></li>
+        <li class="reveal"><a class="sticker sk-frame" href="https://play.google.com/store/apps/details?id=com.meemeegames.getwool" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/dc4efa_3bfe868df6ba4856b958262465c775ec~mv2.png/v1/fill/w_360,h_360,al_c,q_85,enc_auto/get-wooled.png" width="360" height="360" alt="" loading="lazy"><b>Get Wooled</b><span class="badge k-play">Google Play</span></a></li>
+        <li class="reveal"><a class="sticker sk-frame" href="https://play.google.com/store/apps/details?id=com.meemeegames.yarncraze" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/dc4efa_0dea332103664334a0110c0917049a89~mv2.png/v1/fill/w_360,h_360,al_c,q_85,enc_auto/yarn-craze.png" width="360" height="360" alt="" loading="lazy"><b>Yarn Craze</b><span class="badge k-play">Google Play</span></a></li>
       </ul>
-    </div>
-  </section>
-
-  <section id="tribal" aria-labelledby="tribal-title">
-    <div class="wrap">
-      <div class="tribal-card">
-        <svg class="bgwash" id="tribal-bg" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div>
-          <span class="status">Coming soon to Google Play</span>
-          <h2 id="tribal-title">Tribal Warfare</h2>
-          <p>My next mobile game is in testing right now. I'm looking for players to try it before it launches.</p>
-          <a class="btn" href="mailto:slinganagoudra@gmail.com?subject=Tribal%20Warfare%20playtest">Become a playtester</a>
-          <p class="small">Email me the Gmail address you use on Google Play and I'll add you to the test.</p>
-        </div>
-        <svg class="emblem" id="emblem" viewBox="0 0 440 340" aria-hidden="true"></svg>
-      </div>
     </div>
   </section>
 
@@ -420,7 +529,7 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     <div class="wrap">
       <div class="games-head">
         <div>
-          <h2 id="games-title"><svg class="swatch" viewBox="0 0 200 110" aria-hidden="true"><use href="#blob" fill="#B4532A" fill-opacity=".35" filter="url(#wc)"/></svg>Games I've made</h2>
+          <h2 id="games-title">Games I've made</h2>
           <p class="lede">Published games, games you can play right now, and the prototypes where I work out new systems. Select one to see more.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter games">
@@ -434,39 +543,54 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     </div>
   </section>
 
-  <section id="code" aria-labelledby="code-title">
+  <section id="tribal" aria-labelledby="tribal-title">
+    <div class="wrap">
+      <div class="tribal-card reveal">
+        <svg class="bgwash" id="tribal-bg" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div>
+          <span class="soon">Coming soon to Google Play</span>
+          <h2 id="tribal-title">Tribal Warfare</h2>
+          <p>My next mobile game is in testing right now. I'm looking for players to try it before it launches.</p>
+          <a class="btn" href="mailto:slinganagoudra@gmail.com?subject=Tribal%20Warfare%20playtest">Become a playtester</a>
+          <p class="small">Email me the Gmail address you use on Google Play and I'll add you to the test.</p>
+        </div>
+        <svg class="emblem" id="emblem" viewBox="0 0 440 340" aria-hidden="true"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-code" id="code" aria-labelledby="code-title">
     <div class="wrap">
       <div class="head">
-        <h2 id="code-title"><svg class="swatch" viewBox="0 0 200 110" aria-hidden="true"><use href="#blob" fill="#6C8A3A" fill-opacity=".38" filter="url(#wc)"/></svg>Code on GitHub</h2>
+        <h2 id="code-title">Code on GitHub</h2>
         <p class="lede">Tools and experiments I've open-sourced. The Unity packages install straight from Git in the Package Manager.</p>
       </div>
       <ul class="repos">
-        <li><article class="repo sk-frame">
+        <li class="reveal"><article class="repo sk-frame">
           <h3>Saving System</h3>
           <p>Save and load any GameObject's state. Every entity gets a persistent ID, and adapters let a game switch between local and cloud saves.</p>
           <p class="meta">Unity package, C#, MIT licence</p>
           <a href="https://github.com/RahulLinganagoudra/com.dreamertheory.savingsystem" target="_blank" rel="noopener">View on GitHub</a>
         </article></li>
-        <li><article class="repo sk-frame">
+        <li class="reveal"><article class="repo sk-frame">
           <h3>Haptics</h3>
           <p>Native haptic feedback on iOS and Android from one line of code, with four strengths and a global on/off switch.</p>
           <p class="meta">Unity package, C#, MIT licence</p>
           <a href="https://github.com/RahulLinganagoudra/com.dreamertheory.haptics" target="_blank" rel="noopener">View on GitHub</a>
         </article></li>
-        <li><article class="repo sk-frame">
+        <li class="reveal"><article class="repo sk-frame">
           <h3>Simulations</h3>
           <p>Spatial hashing, a quadtree, and cloth simulation with Verlet physics, built to understand how these systems work.</p>
           <p class="meta">Unity project, C#</p>
           <a href="https://github.com/RahulLinganagoudra/Simulations" target="_blank" rel="noopener">View on GitHub</a>
         </article></li>
-        <li><article class="repo sk-frame">
+        <li class="reveal"><article class="repo sk-frame">
           <h3>PlayFab and Mirror</h3>
           <p>A practice project for PlayFab game services and online multiplayer with Mirror networking.</p>
           <p class="meta">Unity project, C#</p>
           <a href="https://github.com/RahulLinganagoudra/PlayFab-Practice" target="_blank" rel="noopener">View on GitHub</a>
         </article></li>
       </ul>
-
       <div class="systems-block">
         <div>
           <h3>Systems I've built</h3>
@@ -475,12 +599,12 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
             <li>Unity</li><li>C#</li><li>PlayFab</li><li>Mirror</li><li>Blender</li><li>Java</li>
           </ul>
         </div>
-        <ul class="systems" id="systems">
-          <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 14 L10 21 L23 4"/></svg><div><strong>Free-flow melee combat with counters, parries and auto-targeting</strong><span>in <button type="button" data-open="bronfire">BronFire</button></span></div></li>
-          <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13 L10 20 L24 5"/></svg><div><strong>Seamless streaming with no loading screens, plus adaptive boss AI</strong><span>in <button type="button" data-open="boss-battle">Boss Battle</button></span></div></li>
-          <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14 L10 20 L22 4"/></svg><div><strong>Merge and stacking puzzle mechanics</strong><span>in <button type="button" data-open="fruit-merge">Fruit Merge</button> and <button type="button" data-open="coffee-fever">Coffee Fever</button></span></div></li>
-          <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13 L10 21 L23 5"/></svg><div><strong>Endless enemy waves and timed defence modes</strong><span>in <button type="button" data-open="saviour">Saviour</button></span></div></li>
-          <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 14 L10 20 L24 4"/></svg><div><strong>Save systems and native haptics for mobile</strong><span>in my <a href="#code">open-source Unity packages</a></span></div></li>
+        <ul class="systems">
+          <li class="reveal"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 14 L10 21 L23 4"/></svg><div><strong>Free-flow melee combat with counters, parries and auto-targeting</strong><span>in <button type="button" data-open="bronfire">BronFire</button></span></div></li>
+          <li class="reveal"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13 L10 20 L24 5"/></svg><div><strong>Seamless streaming with no loading screens, plus adaptive boss AI</strong><span>in <button type="button" data-open="boss-battle">Boss Battle</button></span></div></li>
+          <li class="reveal"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14 L10 20 L22 4"/></svg><div><strong>Merge and stacking puzzle mechanics</strong><span>in <button type="button" data-open="fruit-merge">Fruit Merge</button> and <button type="button" data-open="coffee-fever">Coffee Fever</button></span></div></li>
+          <li class="reveal"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13 L10 21 L23 5"/></svg><div><strong>Endless enemy waves and timed defence modes</strong><span>in <button type="button" data-open="saviour">Saviour</button></span></div></li>
+          <li class="reveal"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 14 L10 20 L24 4"/></svg><div><strong>Save systems and native haptics for mobile</strong><span>in my open-source Unity packages above</span></div></li>
         </ul>
       </div>
     </div>
@@ -488,27 +612,22 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
 
   <section id="about" aria-labelledby="about-title">
     <div class="wrap about">
-      <figure class="polaroid sk-frame">
-        <img src="https://static.wixstatic.com/media/dc4efa_8f4da4d08b454f0d8f9b25cfd04aeb13~mv2.jpg/v1/fill/w_520,h_520,al_c,q_85,enc_auto/profile.jpg" width="520" height="520" alt="Portrait of Shivanagouda Linganagoudra" loading="lazy">
-        <figcaption>That's me</figcaption>
-      </figure>
-      <div class="about-copy">
-        <h2 id="about-title"><svg class="swatch" viewBox="0 0 200 110" aria-hidden="true"><use href="#blob" fill="#D9A23D" fill-opacity=".45" filter="url(#wc)"/></svg>About me</h2>
+      <div>
+        <h2 id="about-title">About me</h2>
         <p class="first">I'm a self-taught game developer with more than three years of Unity and C#.</p>
         <p>I love bringing new ideas into games, then making them feel right in the hands: combat that flows, worlds that load without a pause, puzzles that click. Away from the screen I read history, write stories, travel and cook.</p>
-        <ul class="facts">
-          <li><b>B.Sc. Computer Science</b><span>Graduated 2024</span></li>
-          <li><b>Hyderabad, India</b><span>Where I'm based</span></li>
-          <li><b>Languages</b><span>English, Hindi and Kannada</span></li>
-        </ul>
-        <a class="btn ghost" href="https://ebb8c3c4-c061-480a-b80f-6ccabb6e0807.usrfiles.com/ugd/dc4efa_d76c09e4401145658bf127a1fc898909.pdf" target="_blank" rel="noopener">Download my CV</a>
       </div>
+      <ul class="facts">
+        <li class="reveal"><b>B.Sc. Computer Science</b><span>Graduated 2024</span></li>
+        <li class="reveal"><b>Hyderabad, India</b><span>Where I'm based</span></li>
+        <li class="reveal"><b>English, Hindi and Kannada</b><span>Languages I speak</span></li>
+      </ul>
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
+  <section class="band band-contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <h2 id="contact-title"><svg class="swatch" viewBox="0 0 200 110" aria-hidden="true"><use href="#blob" fill="#2E58A6" fill-opacity=".3" filter="url(#wc)"/></svg>Need a gameplay programmer?</h2>
+      <h2 id="contact-title">Need a gameplay programmer?</h2>
       <p class="lede">I'm open to new roles, freelance work and game jams. Tell me what you're making.</p>
       <div class="actions">
         <a class="btn" href="mailto:slinganagoudra@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email me</a>
@@ -540,6 +659,7 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOTION = !REDUCE && 'IntersectionObserver' in window && !!Element.prototype.animate;
 
   // A tiny pen-and-ink sketch kit: wobbly lines that overshoot their corners, like a fineliner on paper.
   var Sk = (function () {
@@ -613,15 +733,41 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     }
     return { seed: seed, rand: rand, j: j, line: line, rect: rect, hatch: hatch, hlines: hlines, ellipse: ellipse, curve: curve, poly: poly, washPath: washPath };
   })();
-
   var PAINT = { ochre: '#D9A23D', sienna: '#C0673A', blue: '#4A72B8', payne: '#4A5570', sap: '#7C9A45', rose: '#C25A6A' };
-
+  var MEDIA = 'https://static.wixstatic.com/media/';
+  function img(id, w, h) { var ext = id.split('.').pop(); return MEDIA + id + '/v1/fill/w_' + w + ',h_' + h + ',al_c,q_82,enc_auto/img.' + ext; }
   function el(name, attrs, parent) {
     var e = document.createElementNS(NS, name);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(e);
     return e;
   }
+  function pressable(g) {
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+    });
+  }
+
+  // ---------- Theme ----------
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-btn');
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function syncThemeLabel() { themeBtn.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+  themeBtn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncThemeLabel();
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', syncThemeLabel);
+  }
+  syncThemeLabel();
 
   // ---------- The street ----------
   function drawStreet() {
@@ -643,9 +789,7 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
       { x: 1164, w: 124, top: 300, wash: 'sienna', roof: 'flat', slug: 'boss-battle', label: 'Boss Battle' }
     ];
 
-    // Sky
     wash.push({ d: 'M40 70 C 220 30, 420 60, 640 34 C 860 12, 1080 50, 1360 38 L 1372 250 C 1100 262, 820 236, 560 258 C 330 276, 160 246, 30 262 Z', c: PAINT.blue, o: 0.2 });
-    // Road
     W(-20, G + 4, 1440, 40, PAINT.payne, 0.14, 4);
 
     B.forEach(function (b, bi) {
@@ -657,7 +801,6 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
       I(Sk.line(x - 4, t, x + w + 4, t), x);
       I(Sk.line(x - 6, t + 8, x + w + 6, t + 8, { over: 3 }), x, 'thin');
       if (b.shade) I(Sk.hatch(x + w - 16, t + 12, 14, G - t - 16, { gap: 7 }), x + w, 'faint');
-
       var top0 = t + 18, bottom = G - 104, fh = 60;
       var nf = Math.max(0, Math.floor((bottom - top0) / fh));
       var cols = Math.max(1, Math.floor((w - 20) / 44)), sp = (w - 20) / cols, ww = Math.min(24, sp - 16), wh = 30;
@@ -666,9 +809,11 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
           var wx = x + 10 + c * sp + (sp - ww) / 2, wy = top0 + fl * fh + 12;
           I(Sk.rect(wx, wy, ww, wh, { over: 3, r: 0.8 }), wx, 'thin');
           I(Sk.line(wx - 4, wy - 5, wx + ww + 4, wy - 5, { over: 2 }), wx, 'thin');
-          if (Sk.rand() < 0.42) I(Sk.hatch(wx + 1, wy + 1, ww - 2, wh - 2, { gap: 5 }), wx, 'faint');
+          var r = Sk.rand();
+          if (r < 0.2) W(wx - 1, wy - 1, ww + 2, wh + 2, '#F2B83E', 0.75, 2);
+          else if (r < 0.55) I(Sk.hatch(wx + 1, wy + 1, ww - 2, wh - 2, { gap: 5 }), wx, 'faint');
           else I(Sk.line(wx + ww / 2, wy + 1, wx + ww / 2, wy + wh - 1, { over: 0.5 }), wx, 'faint');
-          if (Sk.rand() < 0.3) W(wx - 2, wy - 2, ww + 4, wh + 4, PAINT.blue, 0.35, 2);
+          if (r > 0.75) W(wx - 2, wy - 2, ww + 4, wh + 4, PAINT.blue, 0.35, 2);
         }
         if (b.balcony) {
           var by = top0 + fl * fh + 50;
@@ -677,19 +822,16 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
           for (var bx = x + 12; bx < x + w - 8; bx += 9) I(Sk.line(bx, by, bx, by + 8, { over: 0.5, r: 0.4 }), bx, 'faint');
         }
       }
-
       var sy = G - 94, sx = x + 8, sw = w - 16;
       I(Sk.rect(sx, sy, sw, 28, { over: 4 }), sx);
       signs.push({ slug: b.slug, label: b.label, x: sx, y: sy, w: sw, h: 28 });
+      I(Sk.rect(x + 12, G - 62, w - 24, 62, { over: 2 }), x);
       if (bi % 2 === 0) {
-        I(Sk.rect(x + 12, G - 62, w - 24, 62, { over: 2 }), x);
         I(Sk.hlines(x + 14, G - 62, w - 28, 62, 6), x, 'faint');
       } else {
-        I(Sk.rect(x + 12, G - 62, w - 24, 62, { over: 2 }), x);
         I(Sk.hatch(x + 14, G - 58, w - 28, 56, { gap: 6 }), x, 'faint');
         W(x + 14, G - 60, w - 28, 58, PAINT.payne, 0.3, 3);
       }
-
       if (b.roof === 'tank') {
         var tx = x + w * 0.58, tw = 32, th = 26;
         I(Sk.rect(tx, t - th, tw, th, { over: 2 }), tx);
@@ -716,8 +858,9 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
       }
     });
 
-    // Electricity poles and sagging wires
-    [346, 998].forEach(function (px) {
+    // Electricity poles, wires and the posters pasted on them
+    var POLES = [346, 998];
+    POLES.forEach(function (px) {
       I(Sk.line(px, G + 6, px - 1, 92, { over: 2, bow: 0.3 }), px);
       I(Sk.line(px + 3, G + 6, px + 2, 94, { over: 1, bow: 0.3 }), px, 'thin');
       I(Sk.line(px - 22, 104, px + 22, 100, { over: 4 }), px);
@@ -729,6 +872,12 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     I(Sk.curve(-10, 134, 332, 116, 20), 0, 'faint');
     I(Sk.curve(362, 114, 982, 116, 52), 360, 'faint');
     I(Sk.curve(1014, 113, 1410, 132, 26), 1020, 'faint');
+    var POSTERS = [
+      { slug: 'saviour', label: 'Saviour', id: 'dc4efa_51772bd6520449c7b7fbf4a999e935fb~mv2.png', x: 322, y: 300, rot: -4 },
+      { slug: 'coffee-fever', label: 'Coffee Fever', id: 'dc4efa_2c9346b62a2b42c19af97c0caa46868b~mv2.png', x: 324, y: 362, rot: 3 },
+      { slug: 'yarn-craze', label: 'Yarn Craze', id: 'dc4efa_0dea332103664334a0110c0917049a89~mv2.png', x: 974, y: 290, rot: 4 },
+      { slug: 'liquid-painting', label: 'Liquid Painting', id: 'dc4efa_c4016671e3e44e68b0deb796c071432d~mv2.png', x: 976, y: 352, rot: -3 }
+    ];
 
     // Neem tree at the corner
     var tcx = 1340, tcy = 352;
@@ -743,6 +892,21 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     }
     I(Sk.ellipse(tcx, tcy, 22, 18, { r: 0.12 }), tcx, 'faint');
 
+    // An auto-rickshaw parked outside Liquid Painting. It opens Drive Quest.
+    var A = { x: 1040, y: G + 30 };
+    W(A.x + 36, A.y - 76, 70, 30, PAINT.payne, 0.7, 3);
+    W(A.x + 4, A.y - 46, 104, 36, '#E2B93B', 0.8, 4);
+    W(A.x + 6, A.y - 20, 100, 10, PAINT.sap, 0.6, 2);
+    I(Sk.poly([[A.x + 40, A.y - 46], [A.x + 44, A.y - 76], [A.x + 100, A.y - 78], [A.x + 106, A.y - 46]], { over: 3 }), A.x + 40);
+    I(Sk.poly([[A.x + 40, A.y - 46], [A.x + 14, A.y - 40], [A.x + 4, A.y - 22], [A.x + 4, A.y - 12], [A.x + 108, A.y - 12], [A.x + 108, A.y - 46], [A.x + 40, A.y - 46]], { over: 3 }), A.x);
+    I(Sk.line(A.x + 44, A.y - 74, A.x + 24, A.y - 44, { over: 1 }), A.x + 24, 'thin');
+    I(Sk.line(A.x + 60, A.y - 44, A.x + 60, A.y - 14, { over: 1 }), A.x + 60, 'thin');
+    I(Sk.line(A.x + 14, A.y - 30, A.x + 30, A.y - 28, { over: 1 }), A.x + 14, 'thin');
+    I(Sk.ellipse(A.x + 20, A.y - 8, 10, 10, { r: 0.04 }), A.x + 10);
+    I(Sk.ellipse(A.x + 92, A.y - 8, 10, 10, { r: 0.04 }), A.x + 82);
+    I(Sk.ellipse(A.x + 20, A.y - 8, 3, 3), A.x + 20, 'thin');
+    I(Sk.ellipse(A.x + 92, A.y - 8, 3, 3), A.x + 92, 'thin');
+
     // Birds
     [[188, 70], [212, 58], [1118, 74], [1136, 86]].forEach(function (p) {
       I(Sk.line(p[0] - 7, p[1] - 4, p[0], p[1], { over: 0.5, r: 0.4 }) + Sk.line(p[0], p[1], p[0] + 8, p[1] - 5, { over: 0.5, r: 0.4 }), p[0], 'thin');
@@ -753,7 +917,7 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     I(Sk.line(-20, G + 14, 1420, G + 14, { over: 0, bow: 0.1 }), 0, 'thin');
     for (var rx = 40; rx < 1400; rx += 92) I(Sk.line(rx, G + 32 + Sk.j(3), rx + 34, G + 32 + Sk.j(3), { over: 2 }), rx, 'faint');
 
-    // Paint the layers
+    // Paint the layers: washes, hover backgrounds, ink, then the things you can press
     var gw = el('g', { 'class': 'washes', filter: 'url(#wc)' }, svg);
     wash.forEach(function (p) {
       el('path', { d: p.d, fill: p.c, 'fill-opacity': p.o, stroke: p.c, 'stroke-opacity': Math.min(0.7, p.o * 0.8), 'stroke-width': 2.4 }, gw);
@@ -761,49 +925,54 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     var gs = el('g', { 'class': 'signs' }, svg);
     var gi = el('g', { 'class': 'ink' }, svg);
     ink.forEach(function (p) {
-      var a = { d: p.d, 'data-x': Math.round(p.x) };
-      if (p.cls) a['class'] = p.cls;
-      el('path', a, gi);
+      var at = { d: p.d, 'data-x': Math.round(p.x) };
+      if (p.cls) at['class'] = p.cls;
+      el('path', at, gi);
     });
     var gt = el('g', { 'class': 'signs-front' }, svg);
+    function hoverBg(g, r) {
+      g.addEventListener('mouseenter', function () { r.style.opacity = 0.55; });
+      g.addEventListener('mouseleave', function () { r.style.opacity = ''; });
+      g.addEventListener('focus', function () { r.style.opacity = 0.55; });
+      g.addEventListener('blur', function () { r.style.opacity = ''; });
+    }
     signs.forEach(function (s) {
       var g = el('g', { 'class': 'sign', tabindex: '0', role: 'button', 'aria-label': s.big ? 'Tribal Warfare, coming soon. Go to the Tribal Warfare section' : 'Open ' + s.label }, gt);
       var bgr = el('rect', { 'class': 'bg', x: s.x + 2, y: s.y + 2, width: s.w - 4, height: s.h - 4 }, gs);
       el('rect', { 'class': 'hit', x: s.x, y: s.y, width: s.w, height: s.h }, g);
-      g._bg = bgr;
       if (s.big) {
-        var t1 = el('text', { x: s.x + s.w / 2, y: s.y + 44, 'text-anchor': 'middle', 'font-size': 31 }, g);
-        t1.textContent = 'Tribal Warfare';
-        var t2 = el('text', { 'class': 'small', x: s.x + s.w / 2, y: s.y + 68, 'text-anchor': 'middle', 'font-size': 17 }, g);
-        t2.textContent = 'coming soon';
+        el('text', { x: s.x + s.w / 2, y: s.y + 44, 'text-anchor': 'middle', 'font-size': 31 }, g).textContent = 'Tribal Warfare';
+        el('text', { 'class': 'small', x: s.x + s.w / 2, y: s.y + 68, 'text-anchor': 'middle', 'font-size': 17 }, g).textContent = 'coming soon';
         g.setAttribute('data-go', '#tribal');
       } else {
         var fs = 16, est = s.label.length * fs * 0.52;
         var ta = { x: s.x + s.w / 2, y: s.y + 20, 'text-anchor': 'middle', 'font-size': fs };
         if (est > s.w - 10) { ta.textLength = s.w - 12; ta.lengthAdjust = 'spacingAndGlyphs'; }
-        var tx = el('text', ta, g);
-        tx.textContent = s.label;
+        el('text', ta, g).textContent = s.label;
         g.setAttribute('data-open', s.slug);
       }
-      g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
-      });
+      hoverBg(g, bgr);
+      pressable(g);
     });
-    // Hover backgrounds sit under the ink lines; the text stays on top
-    gt.querySelectorAll('.sign').forEach(function (g) {
-      var r = g._bg;
-      g.addEventListener('mouseenter', function () { r.style.opacity = 0.55; });
-      g.addEventListener('mouseleave', function () { r.style.opacity = ''; });
-      g.addEventListener('focus', function () { r.style.opacity = 0.55; });
-      g.addEventListener('blur', function () { r.style.opacity = ''; });
+    POSTERS.forEach(function (p, i) {
+      Sk.seed(900 + i);
+      var g = el('g', { 'class': 'poster', tabindex: '0', role: 'button', 'aria-label': 'Open ' + p.label, 'data-open': p.slug, transform: 'rotate(' + p.rot + ' ' + (p.x + 24) + ' ' + (p.y + 26) + ')' }, gt);
+      el('rect', { 'class': 'card-bg', x: p.x, y: p.y, width: 48, height: 52 }, g);
+      el('image', { href: img(p.id, 120, 120), x: p.x + 4, y: p.y + 4, width: 40, height: 40, preserveAspectRatio: 'xMidYMid slice' }, g);
+      el('path', { 'class': 'pframe', d: Sk.rect(p.x, p.y, 48, 52, { over: 3, r: 0.6 }) }, g);
+      el('rect', { 'class': 'tape', x: p.x + 14, y: p.y - 5, width: 20, height: 9, transform: 'rotate(-6 ' + (p.x + 24) + ' ' + p.y + ')' }, g);
+      pressable(g);
     });
+    var ag = el('g', { 'class': 'auto', tabindex: '0', role: 'button', 'aria-label': 'Open Drive Quest', 'data-open': 'drive-quest' }, gt);
+    el('rect', { 'class': 'hit', x: A.x - 4, y: A.y - 80, width: 200, height: 84 }, ag);
+    el('text', { x: A.x + 118, y: A.y - 6, 'font-size': 15 }, ag).textContent = 'Drive Quest';
+    pressable(ag);
 
-    // Centre the billboard on narrow screens
     var sc = document.getElementById('street-scroll');
     if (sc && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * 0.48;
 
-    // One orchestrated moment: the street draws itself, then the paint goes down.
-    if (!REDUCE && 'IntersectionObserver' in window && Element.prototype.animate) {
+    // The street draws itself once, then the paint goes down
+    if (MOTION) {
       var paths = Array.prototype.slice.call(gi.querySelectorAll('path'));
       paths.forEach(function (p) {
         p._L = Math.ceil(p.getTotalLength()) + 2;
@@ -816,8 +985,8 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
         if (!es[0].isIntersecting) return;
         io.disconnect();
         paths.forEach(function (p) {
-          var a = p.animate([{ strokeDashoffset: p._L + 'px' }, { strokeDashoffset: '0px' }], { duration: 1100, delay: p._delay, easing: 'cubic-bezier(.4, .1, .3, 1)', fill: 'forwards' });
-          a.onfinish = function () { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; a.cancel(); };
+          var an = p.animate([{ strokeDashoffset: p._L + 'px' }, { strokeDashoffset: '0px' }], { duration: 1100, delay: p._delay, easing: 'cubic-bezier(.4, .1, .3, 1)', fill: 'forwards' });
+          an.onfinish = function () { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; an.cancel(); };
         });
         svg.classList.add('drawing');
         requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.remove('pre'); }); });
@@ -826,25 +995,21 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     }
   }
 
-  // ---------- Ink frames around photos and cards ----------
+  // ---------- Ink frames ----------
   var frameSeed = 100;
   function frame(target) {
     var w = target.offsetWidth + 12, h = target.offsetHeight + 12;
-    if (!w || !h) return;
+    if (!w || !h || target.offsetWidth === 0) return;
     var seedv = target._frameSeed || (target._frameSeed = ++frameSeed);
     Sk.seed(seedv * 7919);
     var d = Sk.rect(6, 6, w - 12, h - 12, { over: 7, r: 1.4, bow: 0.6 });
-    var svg = target.querySelector(':scope > svg.frame');
-    if (!svg) {
-      svg = el('svg', { 'class': 'frame', 'aria-hidden': 'true' });
-      el('path', {}, svg);
-      target.appendChild(svg);
-    }
-    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    svg.firstChild.setAttribute('d', d);
+    var s = target.querySelector(':scope > svg.frame');
+    if (!s) { s = el('svg', { 'class': 'frame', 'aria-hidden': 'true' }); el('path', {}, s); target.appendChild(s); }
+    s.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    s.firstChild.setAttribute('d', d);
   }
-  function frameAll(root) {
-    (root || document).querySelectorAll('.sk-frame').forEach(function (t) {
+  function frameAll(scope) {
+    (scope || document).querySelectorAll('.sk-frame').forEach(function (t) {
       frame(t);
       if ('ResizeObserver' in window && !t._ro) {
         var pending = false;
@@ -892,13 +1057,8 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
   }
 
   // ---------- Content ----------
-  var MEDIA = 'https://static.wixstatic.com/media/';
-  function img(id, w, h) {
-    var ext = id.split('.').pop();
-    return MEDIA + id + '/v1/fill/w_' + w + ',h_' + h + ',al_c,q_82,enc_auto/img.' + ext;
-  }
-  function shot(s, H) { var W = Math.round(H * s.w / s.h); return { src: img(s.id, W, H), w: W, h: H }; }
-  function poster(v, W) { var H = Math.round(W * v.h / v.w); return MEDIA + v.id + v.f + '.jpg/v1/fill/w_' + W + ',h_' + H + ',al_c,q_80,enc_auto/poster.jpg'; }
+  function shot(s, H) { var Wd = Math.round(H * s.w / s.h); return { src: img(s.id, Wd, H), w: Wd, h: H }; }
+  function poster(v, Wd) { var H = Math.round(Wd * v.h / v.w); return MEDIA + v.id + v.f + '.jpg/v1/fill/w_' + Wd + ',h_' + H + ',al_c,q_80,enc_auto/poster.jpg'; }
   function vsrc(v) { return 'https://video.wixstatic.com/video/' + v.id + '/file'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -909,20 +1069,15 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     focus: { id: 'dc4efa_d71321a280614ff4b38c02a7243addec', f: 'f002', w: 1920, h: 1028, title: 'BronFire: Assassin’s focus', note: 'A precision focus mechanic inspired by Assassin’s Creed.' },
     autotarget: { id: 'dc4efa_42746b523c934a878ed6db6fbc63c26d', f: 'f001', w: 1920, h: 1028, title: 'BronFire: auto-targeting', note: 'Picking the next enemy to strike during free-flow combat.' }
   };
-  var PLAY_ICON = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#D9A23D" fill-opacity=".9" filter="url(#wc)"/><path d="M50 9c23-1 41 17 40 40-1 24-19 42-42 41C25 89 9 71 10 48 11 26 28 9 54 9" fill="none" stroke="#232637" stroke-width="3" stroke-linecap="round"/><path d="M40 31 L70 50 L40 69 Z" fill="#232637"/></svg>';
-
-  function clipHTML(key, cls) {
-    var v = V[key];
-    var isTall = v.h > v.w;
-    var media = '<video preload="none" playsinline poster="' + poster(v, isTall ? 540 : 1280) + '" src="' + vsrc(v) + '"></video>' +
-      '<button type="button" class="play" aria-label="Play ' + esc(v.title) + '">' + PLAY_ICON + '</button>';
-    var screen = isTall ? '<div class="screen"><div class="device">' + media + '</div></div>' : '<div class="screen sk-frame">' + media + '</div>';
-    return '<figure class="clip ' + cls + '">' + screen + '<figcaption><b>' + esc(v.title) + '</b><span>' + esc(v.note) + '</span></figcaption></figure>';
+  var PLAY_ICON = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#E5B450" filter="url(#wc)"/><path d="M50 9c23-1 41 17 40 40-1 24-19 42-42 41C25 89 9 71 10 48 11 26 28 9 54 9" fill="none" stroke="#1F2233" stroke-width="3" stroke-linecap="round"/><path d="M40 31 L70 50 L40 69 Z" fill="#1F2233"/></svg>';
+  function clipHTML(key, cls, i) {
+    var v = V[key], tall = v.h > v.w;
+    var media = '<video preload="none" playsinline poster="' + poster(v, tall ? 540 : 1280) + '" src="' + vsrc(v) + '"></video><button type="button" class="play" aria-label="Play ' + esc(v.title) + '">' + PLAY_ICON + '</button>';
+    var screen = tall ? '<div class="screen"><div class="device">' + media + '</div></div>' : '<div class="screen sk-frame">' + media + '</div>';
+    return '<figure class="clip reveal ' + cls + '" style="--i:' + i + '">' + screen + '<figcaption><b>' + esc(v.title) + '</b><span>' + esc(v.note) + '</span></figcaption></figure>';
   }
   var reel = document.getElementById('reel-grid');
-  if (reel) {
-    reel.innerHTML = clipHTML('freeflow', 'feature') + clipHTML('drive', 'phone') + clipHTML('boss', 'small') + clipHTML('focus', 'small') + clipHTML('autotarget', 'small');
-  }
+  if (reel) reel.innerHTML = clipHTML('freeflow', 'feature', 0) + clipHTML('drive', 'phone', 1) + clipHTML('boss', 'small', 0) + clipHTML('focus', 'small', 1) + clipHTML('autotarget', 'small', 2);
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.play');
     if (!b) return;
@@ -937,158 +1092,120 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
 
   var PLAY = 'https://play.google.com/store/apps/details?id=';
   var ITCH = 'https://shivanagouda-l.itch.io/';
+  var STATUS = { play: 'On Google Play', itch: 'Playable on itch.io', lab: 'Prototype', off: 'No longer available' };
   var games = [
-    {
-      slug: 'saviour', title: 'Saviour: The Untold Legend', group: 'itch', tag: 'Play on itch.io', tint: 'sienna',
-      blurb: 'Hold back endless demon hordes as the last protector of humanity.',
-      icon: { id: 'dc4efa_51772bd6520449c7b7fbf4a999e935fb~mv2.png', w: 1024, h: 1024 },
-      gallery: [
-        { id: 'dc4efa_731ac9c0d191493c8386f56de171a1a2~mv2.jpg', w: 1080, h: 2160 },
-        { id: 'dc4efa_1faab948d8da47f6be56bde9ce32c234~mv2.jpg', w: 1080, h: 2160 },
-        { id: 'dc4efa_00585bbd089d4f9db19939585d849b7c~mv2.jpg', w: 1080, h: 2160 },
-        { id: 'dc4efa_e9f04827cac547479ec3a3dbfc2ab000~mv2.jpg', w: 1080, h: 2160 },
-        { id: 'dc4efa_fb1b2b411d494ab3a0a2a5aac3e2f1b5~mv2.jpg', w: 1080, h: 2160 },
-        { id: 'dc4efa_d4ffa1f76e60404c9cbdadca0f6b0b0a~mv2.jpg', w: 1080, h: 2160 },
-        { id: 'dc4efa_a26a3a34068c482a92542410e7063a36~mv2.jpg', w: 1080, h: 2160 },
-        { id: 'dc4efa_48bb8788d43040d4890b6b75edd5e576~mv2.jpg', w: 1080, h: 2160 }
-      ],
-      body: ['You play the Saviour, the last line of defence between humanity and an endless horde of demons. Protect the innocent and hold back the darkness.'],
-      points: ['Survival mode: an endless fight where enemies get deadlier the longer you last', 'Havan mode: defend the holy altar from demons until the timer runs out'],
-      built: 'Android game built with Unity and C#',
-      links: [{ label: 'Play on itch.io', href: ITCH + 'saviour-the-untold-legend' }]
-    },
-    {
-      slug: 'bronfire', title: 'BronFire', group: 'lab', tag: 'In development, 3 videos', vid: true,
+    { slug: 'bronfire', title: 'BronFire', group: 'lab', status: 'In development', wide: true,
       blurb: 'A melee combat sandbox for chaining attacks, counters and special moves.',
       cover: { id: 'dc4efa_2a5941687b6244c5b1842c1bfa722dec~mv2.png', w: 1920, h: 1080 },
       videos: ['freeflow', 'focus', 'autotarget'],
       gallery: [
-        { id: 'dc4efa_2a5941687b6244c5b1842c1bfa722dec~mv2.png', w: 1920, h: 1080 },
-        { id: 'dc4efa_0698f39d5c8b4266abfb75dd92293f91~mv2.png', w: 1920, h: 1080 },
-        { id: 'dc4efa_fe3b9ac485964a8e9f6dabcb1a7aa587~mv2.png', w: 1920, h: 1080 },
-        { id: 'dc4efa_916df95544a6413bbdbbc8438e56acb8~mv2.png', w: 1920, h: 1080 },
-        { id: 'dc4efa_42d749365b1c4afcbe8f60479f968b36~mv2.png', w: 1920, h: 1080 },
-        { id: 'dc4efa_d3fa02a14b014467b64c9a7aa2ed4767~mv2.png', w: 1920, h: 1080 }
+        { id: 'dc4efa_2a5941687b6244c5b1842c1bfa722dec~mv2.png', w: 1920, h: 1080 }, { id: 'dc4efa_0698f39d5c8b4266abfb75dd92293f91~mv2.png', w: 1920, h: 1080 },
+        { id: 'dc4efa_fe3b9ac485964a8e9f6dabcb1a7aa587~mv2.png', w: 1920, h: 1080 }, { id: 'dc4efa_916df95544a6413bbdbbc8438e56acb8~mv2.png', w: 1920, h: 1080 },
+        { id: 'dc4efa_42d749365b1c4afcbe8f60479f968b36~mv2.png', w: 1920, h: 1080 }, { id: 'dc4efa_d3fa02a14b014467b64c9a7aa2ed4767~mv2.png', w: 1920, h: 1080 }
       ],
       body: ['Bro on Fire is my personal project for working out what makes melee combat engaging. It is a sandbox for building, testing and refining combat mechanics.'],
       points: ['Free-flow combat inspired by Spider-Man and Batman: Arkham Knight', 'Precision focus moments inspired by Assassin’s Creed', 'Chain attacks, counters, parries, dodges and special moves', 'Auto-targeting that picks the next enemy to strike'],
-      built: 'Built with Unity and C#',
-      links: []
-    },
-    {
-      slug: 'liquid-painting', title: 'Liquid Painting', group: 'play', tag: 'On Google Play', tint: 'blue',
+      built: 'Built with Unity and C#', links: [] },
+    { slug: 'saviour', title: 'Saviour: The Untold Legend', group: 'itch', tint: 'sienna',
+      blurb: 'Hold back endless demon hordes as the last protector of humanity.',
+      icon: { id: 'dc4efa_51772bd6520449c7b7fbf4a999e935fb~mv2.png', w: 1024, h: 1024 },
+      gallery: [
+        { id: 'dc4efa_731ac9c0d191493c8386f56de171a1a2~mv2.jpg', w: 1080, h: 2160 }, { id: 'dc4efa_1faab948d8da47f6be56bde9ce32c234~mv2.jpg', w: 1080, h: 2160 },
+        { id: 'dc4efa_00585bbd089d4f9db19939585d849b7c~mv2.jpg', w: 1080, h: 2160 }, { id: 'dc4efa_e9f04827cac547479ec3a3dbfc2ab000~mv2.jpg', w: 1080, h: 2160 },
+        { id: 'dc4efa_fb1b2b411d494ab3a0a2a5aac3e2f1b5~mv2.jpg', w: 1080, h: 2160 }, { id: 'dc4efa_d4ffa1f76e60404c9cbdadca0f6b0b0a~mv2.jpg', w: 1080, h: 2160 },
+        { id: 'dc4efa_a26a3a34068c482a92542410e7063a36~mv2.jpg', w: 1080, h: 2160 }, { id: 'dc4efa_48bb8788d43040d4890b6b75edd5e576~mv2.jpg', w: 1080, h: 2160 }
+      ],
+      body: ['You play the Saviour, the last line of defence between humanity and an endless horde of demons. Protect the innocent and hold back the darkness.'],
+      points: ['Survival mode: an endless fight where enemies get deadlier the longer you last', 'Havan mode: defend the holy altar from demons until the timer runs out'],
+      built: 'Android game built with Unity and C#',
+      links: [{ label: 'Play on itch.io', href: ITCH + 'saviour-the-untold-legend' }] },
+    { slug: 'liquid-painting', title: 'Liquid Painting', group: 'play', tint: 'blue',
       blurb: 'A casual mobile game from MeeMee Games, out now on Google Play.',
-      icon: { id: 'dc4efa_c4016671e3e44e68b0deb796c071432d~mv2.png', w: 1024, h: 1024 },
-      gallery: [],
+      icon: { id: 'dc4efa_c4016671e3e44e68b0deb796c071432d~mv2.png', w: 1024, h: 1024 }, gallery: [],
       body: ['A casual mobile game published by MeeMee Games, an Amgo Games studio. Available now on Google Play for Android.'],
-      links: [{ label: 'Get it on Google Play', href: PLAY + 'com.meemeegames.liquidpaint' }]
-    },
-    {
-      slug: 'coffee-fever', title: 'Coffee Fever', group: 'itch', tag: 'Play on itch.io', tint: 'ochre',
+      links: [{ label: 'Get it on Google Play', href: PLAY + 'com.meemeegames.liquidpaint' }] },
+    { slug: 'coffee-fever', title: 'Coffee Fever', group: 'itch', tint: 'ochre',
       blurb: 'A relaxing merge puzzle about packing coffee.',
       icon: { id: 'dc4efa_2c9346b62a2b42c19af97c0caa46868b~mv2.png', w: 512, h: 512 },
       gallery: [
-        { id: 'dc4efa_032aff4e17214bdc8139e8949887767e~mv2.jpg', w: 1080, h: 2340 },
-        { id: 'dc4efa_21d3394c52f849269f448fcc5daeb000~mv2.jpg', w: 1080, h: 2340 },
-        { id: 'dc4efa_66eb9bffca9244ef946253c0d3e86067~mv2.jpg', w: 1080, h: 2214 },
-        { id: 'dc4efa_e6b57293762e45458913107004de12ca~mv2.jpg', w: 1080, h: 2340 }
+        { id: 'dc4efa_032aff4e17214bdc8139e8949887767e~mv2.jpg', w: 1080, h: 2340 }, { id: 'dc4efa_21d3394c52f849269f448fcc5daeb000~mv2.jpg', w: 1080, h: 2340 },
+        { id: 'dc4efa_66eb9bffca9244ef946253c0d3e86067~mv2.jpg', w: 1080, h: 2214 }, { id: 'dc4efa_e6b57293762e45458913107004de12ca~mv2.jpg', w: 1080, h: 2340 }
       ],
       body: ['Drag coffee packs onto the board, combine six of the same colour into a full pack, deliver it and clear the stage.'],
       points: ['Easy to learn and relaxing to play', 'A puzzle that sharpens your focus', 'Match colours, fill boxes and progress level by level'],
-      links: [{ label: 'Play on itch.io', href: ITCH + 'coffee-pack' }]
-    },
-    {
-      slug: 'boss-battle', title: 'Boss Battle', group: 'lab', tag: 'Tech demo, with video', vid: true,
+      links: [{ label: 'Play on itch.io', href: ITCH + 'coffee-pack' }] },
+    { slug: 'get-wooled', title: 'Get Wooled', group: 'play', tint: 'sap',
+      blurb: 'A casual mobile game from MeeMee Games, out now on Google Play.',
+      icon: { id: 'dc4efa_3bfe868df6ba4856b958262465c775ec~mv2.png', w: 512, h: 512 }, gallery: [],
+      body: ['A casual mobile game published by MeeMee Games, an Amgo Games studio. Available now on Google Play for Android.'],
+      links: [{ label: 'Get it on Google Play', href: PLAY + 'com.meemeegames.getwool' }] },
+    { slug: 'boss-battle', title: 'Boss Battle', group: 'lab', status: 'Tech demo', wide: true,
       blurb: 'No loading screens between exploring, cutscenes and boss fights.',
       cover: { id: 'dc4efa_df600fab7069432fb3e9fd1846cf774c~mv2.png', w: 1223, h: 917 },
       videos: ['boss'],
-      gallery: [
-        { id: 'dc4efa_df600fab7069432fb3e9fd1846cf774c~mv2.png', w: 1223, h: 917 },
-        { id: 'dc4efa_4844ca4bf2424722a9ee3c405eaa8eb8~mv2.png', w: 1920, h: 1080 }
-      ],
+      gallery: [{ id: 'dc4efa_df600fab7069432fb3e9fd1846cf774c~mv2.png', w: 1223, h: 917 }, { id: 'dc4efa_4844ca4bf2424722a9ee3c405eaa8eb8~mv2.png', w: 1920, h: 1080 }],
       body: ['A technical showcase of seamless loading: the player moves between exploration, cutscenes and boss fights without ever seeing a loading screen.'],
       points: ['Seamless area transitions using asset streaming, predictive loading and LOD', 'Boss fights with preloaded assets and adaptive AI', 'A systemic world where NPCs and places react to the player’s choices', 'Object pooling and memory management to avoid frame drops'],
       built: 'Built with Unity and C#',
-      links: [{ label: 'Download the demo (zip, 169 MB)', href: 'https://drive.google.com/file/d/1thpVljw3N64EVbBNEMFt0FE_kgXrZBqD/view' }]
-    },
-    {
-      slug: 'get-wooled', title: 'Get Wooled', group: 'play', tag: 'On Google Play', tint: 'sap',
-      blurb: 'A casual mobile game from MeeMee Games, out now on Google Play.',
-      icon: { id: 'dc4efa_3bfe868df6ba4856b958262465c775ec~mv2.png', w: 512, h: 512 },
-      gallery: [],
-      body: ['A casual mobile game published by MeeMee Games, an Amgo Games studio. Available now on Google Play for Android.'],
-      links: [{ label: 'Get it on Google Play', href: PLAY + 'com.meemeegames.getwool' }]
-    },
-    {
-      slug: 'fruit-merge', title: 'Fruit Merge: Juicy Drop', group: 'itch', tag: 'Play on itch.io',
+      links: [{ label: 'Download the demo (zip, 169 MB)', href: 'https://drive.google.com/file/d/1thpVljw3N64EVbBNEMFt0FE_kgXrZBqD/view' }] },
+    { slug: 'fruit-merge', title: 'Fruit Merge: Juicy Drop', group: 'itch',
       blurb: 'Drop and merge fruit into bigger fruit before the box overflows.',
       cover: { id: 'dc4efa_57b7d9588d5047bb9866e5c5e2b0ada3~mv2.jpg', w: 1440, h: 1080 },
-      gallery: [
-        { id: 'dc4efa_9eb39442fc39411bb50ccd4dd8f81f39~mv2.jpg', w: 1080, h: 2340 },
-        { id: 'dc4efa_82ca79c022964e14bd119f1c0b7836ac~mv2.jpg', w: 1080, h: 2340 }
-      ],
+      gallery: [{ id: 'dc4efa_9eb39442fc39411bb50ccd4dd8f81f39~mv2.jpg', w: 1080, h: 2340 }, { id: 'dc4efa_82ca79c022964e14bd119f1c0b7836ac~mv2.jpg', w: 1080, h: 2340 }],
       body: ['Merge identical fruits to create bigger ones without letting them spill over the top. Only about 1% of players ever reach the largest fruit.'],
       points: ['Match identical fruits and watch them evolve', 'Manage limited space to prevent spills', 'Unlock new fruit varieties as you go'],
-      links: [{ label: 'Play on itch.io', href: ITCH + 'fruit-merge' }]
-    },
-    {
-      slug: 'yarn-craze', title: 'Yarn Craze', group: 'play', tag: 'On Google Play', tint: 'rose',
+      links: [{ label: 'Play on itch.io', href: ITCH + 'fruit-merge' }] },
+    { slug: 'yarn-craze', title: 'Yarn Craze', group: 'play', tint: 'rose',
       blurb: 'A casual mobile game from MeeMee Games, out now on Google Play.',
-      icon: { id: 'dc4efa_0dea332103664334a0110c0917049a89~mv2.png', w: 512, h: 512 },
-      gallery: [],
+      icon: { id: 'dc4efa_0dea332103664334a0110c0917049a89~mv2.png', w: 512, h: 512 }, gallery: [],
       body: ['A casual mobile game published by MeeMee Games, an Amgo Games studio. Available now on Google Play for Android.'],
-      links: [{ label: 'Get it on Google Play', href: PLAY + 'com.meemeegames.yarncraze' }]
-    },
-    {
-      slug: 'drive-quest', title: 'Drive Quest', group: 'lab', tag: 'Prototype, with video', vid: true, tint: 'blue',
+      links: [{ label: 'Get it on Google Play', href: PLAY + 'com.meemeegames.yarncraze' }] },
+    { slug: 'drive-quest', title: 'Drive Quest', group: 'lab', tint: 'blue',
       blurb: 'A mobile prototype. Watch the gameplay capture.',
-      tall: V.drive,
-      videos: ['drive'],
-      gallery: [],
+      tall: V.drive, videos: ['drive'], gallery: [],
       body: ['A mobile prototype. The capture below was recorded on a phone.'],
-      built: 'Built with Unity and C#',
-      links: []
-    },
-    {
-      slug: 'ancient-adventure', title: 'Ancient Adventure', group: 'lab', tag: 'No longer available',
+      built: 'Built with Unity and C#', links: [] },
+    { slug: 'ancient-adventure', title: 'Ancient Adventure', group: 'lab', status: 'No longer available', statusKind: 'off',
       blurb: 'A mobile platformer through ancient ruins. Collect every idol to win.',
       cover: { id: 'dc4efa_4a929d16219b4cbd9c5fa1c1f21b7e23~mv2.jpg', w: 2340, h: 1080 },
       gallery: [
-        { id: 'dc4efa_4a929d16219b4cbd9c5fa1c1f21b7e23~mv2.jpg', w: 2340, h: 1080 },
-        { id: 'dc4efa_d801b66cb8cd4c61b3e2f577b68522a3~mv2.jpg', w: 2340, h: 1080 },
-        { id: 'dc4efa_b1646080424046c5a6e35134351a7786~mv2.jpg', w: 2340, h: 1080 },
-        { id: 'dc4efa_3d7a34694fff4497815579324c9e85bb~mv2.jpg', w: 2340, h: 1080 },
+        { id: 'dc4efa_4a929d16219b4cbd9c5fa1c1f21b7e23~mv2.jpg', w: 2340, h: 1080 }, { id: 'dc4efa_d801b66cb8cd4c61b3e2f577b68522a3~mv2.jpg', w: 2340, h: 1080 },
+        { id: 'dc4efa_b1646080424046c5a6e35134351a7786~mv2.jpg', w: 2340, h: 1080 }, { id: 'dc4efa_3d7a34694fff4497815579324c9e85bb~mv2.jpg', w: 2340, h: 1080 },
         { id: 'dc4efa_240c942ccca54c74b67abe5ccc47a079~mv2.jpg', w: 2340, h: 1080 }
       ],
       body: ['A solo mobile platformer set in ancient cities across several biomes. Explore crumbling ruins, decode inscriptions for clues and collect the missing idols to finish the game.'],
-      built: 'Built solo with Unity and C#',
-      links: []
-    }
+      built: 'Built solo with Unity and C#', links: [] }
   ];
   var bySlug = {};
   games.forEach(function (g) { bySlug[g.slug] = g; });
 
+  var TRI = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L9 5 L2 9 Z" fill="currentColor"/></svg>';
+  function badgesHTML(g) {
+    var kind = g.statusKind || g.group;
+    var h = '<span class="badge k-' + kind + '">' + esc(g.status || STATUS[g.group]) + '</span>';
+    if (g.videos && g.videos.length) h += '<span class="badge k-vid">' + TRI + (g.videos.length === 1 ? '1 video' : g.videos.length + ' videos') + '</span>';
+    return '<span class="badges">' + h + '</span>';
+  }
   function blob(tint) {
     return '<svg class="blob" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><use href="#blob" fill="' + PAINT[tint || 'ochre'] + '" fill-opacity=".55" filter="url(#wc)"/></svg>';
   }
   function mediaHTML(g) {
     if (g.icon) return '<span class="media icon">' + blob(g.tint) + '<img class="fg" src="' + img(g.icon.id, 400, 400) + '" width="400" height="400" alt="" loading="lazy"></span>';
     if (g.tall) return '<span class="media tall">' + blob(g.tint) + '<img class="fg" src="' + poster(g.tall, 360) + '" width="360" height="780" alt="" loading="lazy"></span>';
+    if (g.wide) return '<span class="media"><img class="cover" src="' + img(g.cover.id, 1200, 450) + '" width="1200" height="450" alt="" loading="lazy"></span>';
     return '<span class="media"><img class="cover" src="' + img(g.cover.id, 800, 600) + '" width="800" height="600" alt="" loading="lazy"></span>';
   }
   var grid = document.getElementById('grid');
-  grid.innerHTML = games.map(function (g) {
-    return '<li data-group="' + g.group + '"><button type="button" class="card sk-frame" data-open="' + g.slug + '" aria-haspopup="dialog">' + mediaHTML(g) +
-      '<span class="t">' + esc(g.title) + '</span><span class="b">' + esc(g.blurb) + '</span>' +
-      '<span class="tag' + (g.vid ? ' vid' : '') + '">' + esc(g.tag) + '</span></button></li>';
+  grid.innerHTML = games.map(function (g, i) {
+    return '<li class="reveal' + (g.wide ? ' wide' : '') + '" style="--i:' + (i % 3) + '" data-group="' + g.group + '"><button type="button" class="card sk-frame" data-open="' + g.slug + '" aria-haspopup="dialog">' + mediaHTML(g) +
+      '<span class="t">' + esc(g.title) + '</span><span class="b">' + esc(g.blurb) + '</span>' + badgesHTML(g) + '</button></li>';
   }).join('');
-
   var filterBtns = document.querySelectorAll('.filters button');
   filterBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-filter');
       filterBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      grid.querySelectorAll('li').forEach(function (li) { li.hidden = !(f === 'all' || li.getAttribute('data-group') === f); });
+      grid.querySelectorAll('li').forEach(function (li) { li.hidden = !(f === 'all' || li.getAttribute('data-group') === f); li.classList.add('in'); });
       frameAll(grid);
     });
   });
@@ -1102,14 +1219,14 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     var g = bySlug[slug];
     if (!g) return;
     opener = from || null;
-    var thumb = g.icon ? img(g.icon.id, 128, 128) : g.tall ? poster(g.tall, 128).replace(/h_\d+/, 'h_128') : img(g.cover.id, 128, 128);
+    var thumb = g.icon ? img(g.icon.id, 128, 128) : g.tall ? MEDIA + g.tall.id + g.tall.f + '.jpg/v1/fill/w_128,h_128,al_c,q_80,enc_auto/t.jpg' : img(g.cover.id, 128, 128);
     var html = '<div class="dlg-top"><img src="' + thumb + '" width="64" height="64" alt="">' +
-      '<div><h3 id="dlg-title">' + esc(g.title) + '</h3><span class="tag">' + esc(g.tag) + '</span></div>' +
+      '<div><h3 id="dlg-title">' + esc(g.title) + '</h3>' + badgesHTML(g) + '</div>' +
       '<button type="button" class="close" aria-label="Close">' + CLOSE + '</button></div>';
     if (g.videos && g.videos.length) {
       html += '<div class="dlg-videos">' + g.videos.map(function (k) {
-        var v = V[k];
-        return '<div><video controls preload="none" playsinline poster="' + poster(v, v.h > v.w ? 480 : 1200) + '" src="' + vsrc(v) + '"' + (v.h > v.w ? ' style="max-height:70vh;width:auto;margin:0 auto"' : '') + '></video><div class="cap">' + esc(v.title) + '</div></div>';
+        var v = V[k], tall = v.h > v.w;
+        return '<div><video controls preload="none" playsinline poster="' + poster(v, tall ? 480 : 1200) + '" src="' + vsrc(v) + '"' + (tall ? ' style="max-height:70vh;width:auto;margin:0 auto"' : '') + '></video><div class="cap">' + esc(v.title) + '</div></div>';
       }).join('') + '</div>';
     }
     var shots = g.gallery.length ? g.gallery : (g.icon ? [g.icon] : []);
@@ -1141,9 +1258,82 @@ dialog::backdrop { background: rgba(35, 38, 55, 0.6); }
     if (o) { e.preventDefault(); openGame(o.getAttribute('data-open'), o); }
   });
 
-  // ---------- Header ----------
-  var header = document.querySelector('.site-header');
-  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+  // ---------- Wayfinding ----------
+  // 1. Each section heading gets a brush stroke that paints itself as you arrive.
+  var ULINE = 'M4 11 C 50 5, 96 14, 150 8 S 250 5, 296 10';
+  var heads = Array.prototype.slice.call(document.querySelectorAll('main h2'));
+  heads.forEach(function (h, i) {
+    Sk.seed(300 + i);
+    var s = el('svg', { 'class': 'uline', viewBox: '0 0 300 18', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    var d = 'M' + (4 + Sk.j(2)) + ' ' + (10 + Sk.j(2)) + ' C ' + (60 + Sk.j(10)) + ' ' + (4 + Sk.j(2)) + ', ' + (110 + Sk.j(10)) + ' ' + (14 + Sk.j(2)) + ', 160 ' + (8 + Sk.j(2)) + ' S ' + (250 + Sk.j(8)) + ' ' + (5 + Sk.j(2)) + ', 296 ' + (10 + Sk.j(2));
+    el('path', { d: d || ULINE, 'vector-effect': 'non-scaling-stroke' }, s);
+    h.appendChild(s);
+  });
+  if (MOTION) {
+    heads.forEach(function (h) {
+      var p = h.querySelector('.uline path');
+      p.style.strokeDasharray = '1200px';
+      p.style.strokeDashoffset = '1200px';
+    });
+    var hio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        hio.unobserve(e.target);
+        var p = e.target.querySelector('.uline path');
+        var an = p.animate([{ strokeDashoffset: '1200px' }, { strokeDashoffset: '0px' }], { duration: 900, delay: 150, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'forwards' });
+        an.onfinish = function () { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; an.cancel(); };
+      });
+    }, { threshold: 0.6 });
+    heads.forEach(function (h) { hio.observe(h); });
+
+    // 2. Cards and rows arrive in reading order as they scroll into view.
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (r) {
+      if (!r.style.getPropertyValue('--i')) {
+        var sib = Array.prototype.indexOf.call(r.parentNode.children, r);
+        r.style.setProperty('--i', sib % 4);
+      }
+      rio.observe(r);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); });
+  }
+
+  // 3. The menu highlights the section you are reading, and a bar under it shows how far down you are.
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+  var byId = {};
+  navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  function setActive(id) {
+    navLinks.forEach(function (a) {
+      var on = a === byId[id];
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        if (e.target.id === 'hero') setActive(null);
+        else if (byId[e.target.id]) setActive(e.target.id);
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['hero', 'reel', 'work', 'games', 'code', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) sio.observe(s); });
+  }
+  var bar = document.getElementById('progress');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ')';
+      if (max > 0 && window.scrollY >= max - 4) setActive('contact');
+    });
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
