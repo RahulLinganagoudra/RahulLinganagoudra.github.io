@@ -188,13 +188,12 @@ footer .to-top svg { width: 18px; height: 18px; }
 footer .to-top svg path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .right { display: flex; align-items: center; gap: clamp(10px, 2vw, 22px); }
 .site-nav { display: flex; gap: clamp(6px, 1.6vw, 18px); }
-.site-nav a {
-  color: var(--ink-2); text-decoration: none; font-weight: 700; font-size: 1rem; padding: 6px 4px; border-radius: 4px;
-  background-image: linear-gradient(var(--hl), var(--hl)); background-repeat: no-repeat; background-position: 0 88%; background-size: 0% 45%;
-  transition: background-size .35s ease, color .2s;
-}
+.site-nav a { position: relative; color: var(--ink-2); text-decoration: none; font-weight: 700; font-size: 1rem; padding: 6px 4px; transition: color .2s; }
+.site-nav a::after { content: ""; position: absolute; left: 1px; right: 1px; bottom: -1px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M3 6 C 22 2.5, 40 8.5, 60 5 S 88 3, 97 6' fill='none' stroke='%23D9A23D' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; transition: transform .4s cubic-bezier(.3, .9, .3, 1), opacity .2s; pointer-events: none; }
 .site-nav a:hover { color: var(--ink); }
-.site-nav a.on { color: var(--ink); background-size: 100% 45%; }
+.site-nav a:hover::after { transform: scaleX(1); opacity: .45; }
+.site-nav a.on { color: var(--ink); }
+.site-nav a.on::after { transform: scaleX(1); opacity: 1; }
 .theme-btn { width: 42px; height: 42px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
 .theme-btn:hover { border-color: var(--ink); }
 .theme-btn svg { width: 22px; height: 22px; }
@@ -226,6 +225,20 @@ svg.layer { display: block; }
 .lane { position: absolute; left: 0; right: 0; }
 .veh { position: absolute; top: 0; bottom: 0; }
 .veh-in { position: absolute; bottom: 0; }
+.veh-in .hl { fill: #FFE6A0; stroke: var(--ink); stroke-width: .8; }
+.veh-in .tl { fill: #D9534F; stroke: var(--ink); stroke-width: .6; }
+/* Kites rising behind the page, and the paper plane that flies through it */
+.sky-kites { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: .92; }
+main, footer { position: relative; z-index: 1; }
+.bk { position: absolute; top: 0; will-change: translate, transform; transform-origin: 33% 12%; }
+.bk svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kite-tail { fill: none; stroke: var(--ink); stroke-width: 1; opacity: .6; }
+.page-plane { position: fixed; left: 0; top: 0; width: 56px; height: 46px; z-index: 25; pointer-events: none; opacity: 0; transition: opacity .45s; will-change: translate, rotate, transform; }
+.page-plane.on { opacity: 1; }
+.page-plane svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(2px 3px 0 rgba(31, 34, 51, 0.18)); }
+.page-plane .pl-body { fill: #FFFFFF; stroke: #1F2233; stroke-width: 1.6; stroke-linejoin: round; }
+.page-plane .pl-fold { fill: none; stroke: #1F2233; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.pp-dot { position: fixed; left: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); z-index: 24; pointer-events: none; opacity: 0; will-change: translate; }
 .beam { position: absolute; width: 80%; height: 30%; background: radial-gradient(ellipse at 0 50%, rgba(255, 228, 150, 0.85), transparent 70%); opacity: var(--lamp-op); }
 #h-mid .sign.link, #h-fg .auto { pointer-events: auto; cursor: pointer; }
 .sign-face { transform-box: fill-box; transform-origin: 50% 0; pointer-events: none; }
@@ -693,6 +706,8 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   .shoot.s2 { animation: shoot 11s linear 7.5s infinite; }
   .t-flies i { animation: firefly 7s ease-in-out infinite alternate, blink-f 2s ease-in-out infinite alternate; }
   .gear.g1 { animation: spin 48s linear infinite; }
+  .bk { animation: kite-sway 3.4s ease-in-out infinite alternate; }
+  .page-plane { animation: pp-bob 2.4s ease-in-out infinite alternate; }
   .gear.g2 { animation: spin 36s linear infinite reverse; }
   /* Sections you can't see stop animating */
   .paused *, .paused *::before { animation-play-state: paused !important; }
@@ -729,6 +744,8 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
 @keyframes firefly { from { transform: translate(0, 0); } to { transform: translate(28px, -36px); } }
 @keyframes blink-f { from { opacity: .15; } to { opacity: 1; } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes kite-sway { from { transform: translateX(-5px) rotate(-7deg); } to { transform: translateX(5px) rotate(6deg); } }
+@keyframes pp-bob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
 @keyframes layer-in { from { opacity: 0; translate: 0 50px; } }
 @keyframes layer-drop { from { opacity: 0; translate: 0 -70px; } }
 @keyframes sunrise { from { translate: 0 260px; } }
@@ -2495,7 +2512,10 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       P(g.ink, Sk.poly([[A.x + 40, A.y - 46], [A.x + 14, A.y - 40], [A.x + 4, A.y - 22], [A.x + 4, A.y - 12], [A.x + 108, A.y - 12], [A.x + 108, A.y - 46], [A.x + 40, A.y - 46]], { over: 3 }));
       P(g.ink, Sk.line(A.x + 44, A.y - 74, A.x + 24, A.y - 44, { over: 1 }) + Sk.line(A.x + 60, A.y - 44, A.x + 60, A.y - 14, { over: 1 }), 'thin');
       P(g.ink, Sk.ellipse(A.x + 20, A.y - 8, 10, 10, { r: 0.04 }) + Sk.ellipse(A.x + 92, A.y - 8, 10, 10, { r: 0.04 }) + Sk.ellipse(A.x + 20, A.y - 8, 3, 3) + Sk.ellipse(A.x + 92, A.y - 8, 3, 3));
-      return { svg: s, w: 120, h: 86, lamp: [6, 56] };
+      g.root.setAttribute('transform', 'translate(130 0) scale(-1 1)');
+      el('ellipse', { 'class': 'hl', cx: 117, cy: 58, rx: 3.5, ry: 4.5 }, s);
+      el('rect', { 'class': 'tl', x: 10, y: 50, width: 4, height: 8, rx: 1 }, s);
+      return { svg: s, w: 120, h: 86, lamp: [118, 58] };
     }
     if (kind === 'scooter') {
       s = svgEl('0 0 92 94'); g = groups(s, '', true);
@@ -2505,7 +2525,9 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       P(g.ink, 'M8 72 Q 12 56 32 56 L 52 56 L 60 72 Z' + Sk.line(68, 46, 72, 84, { over: 1 }) + Sk.line(60, 45, 74, 42, { over: 1 }) + Sk.line(56, 56, 66, 50, { over: 1 }));
       P(g.ink, Sk.ellipse(18, 84, 9, 9, { r: 0.04 }) + Sk.ellipse(72, 84, 9, 9, { r: 0.04 }));
       P(g.ink, Sk.ellipse(45, 22, 8, 8, { r: 0.05 }) + Sk.line(42, 30, 40, 56, { over: 1 }) + Sk.line(43, 36, 64, 46, { over: 1 }) + Sk.line(40, 56, 54, 62, { over: 1 }) + Sk.line(54, 62, 56, 74, { over: 1 }), 'thin');
-      return { svg: s, w: 84, h: 88, lamp: [8, 48] };
+      el('ellipse', { 'class': 'hl', cx: 72, cy: 50, rx: 3, ry: 3.5 }, s);
+      el('rect', { 'class': 'tl', x: 7, y: 64, width: 4, height: 6, rx: 1 }, s);
+      return { svg: s, w: 84, h: 88, lamp: [74, 50] };
     }
     if (kind === 'bus') {
       s = svgEl('0 0 252 114'); g = groups(s, '', true);
@@ -2518,15 +2540,19 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       for (var k2 = 0; k2 < 6; k2++) W(g.wash, 17 + k2 * 31, 23, 22, 28, PAINT.blue, 0.45, 2);
       W(g.wash, 213, 23, 24, 38, PAINT.blue, 0.45, 2);
       P(g.ink, Sk.ellipse(50, 100, 12, 12, { r: 0.04 }) + Sk.ellipse(198, 100, 12, 12, { r: 0.04 }) + Sk.ellipse(50, 100, 4, 4) + Sk.ellipse(198, 100, 4, 4));
-      return { svg: s, w: 236, h: 104, lamp: [14, 80] };
+      el('ellipse', { 'class': 'hl', cx: 240, cy: 84, rx: 3.5, ry: 4.5 }, s);
+      el('rect', { 'class': 'tl', x: 8, y: 78, width: 4, height: 10, rx: 1 }, s);
+      return { svg: s, w: 236, h: 104, lamp: [242, 84] };
     }
     s = svgEl('0 0 142 72'); g = groups(s, '', true);
-    var car = 'M8 54 L10 36 Q 14 30 30 28 L 46 12 Q 50 10 90 10 L 108 28 Q 128 30 132 38 L 132 54 Z';
-    W(g.wash, 10, 26, 120, 26, '#5F86C9', 0.85, 3);
-    W(g.wash, 48, 12, 56, 16, '#DCE7F3', 0.85, 2);
-    P(g.ink, car + Sk.line(76, 12, 76, 28, { over: 0.5 }) + Sk.line(48, 28, 106, 28, { over: 1 }));
-    P(g.ink, Sk.ellipse(32, 58, 11, 11, { r: 0.04 }) + Sk.ellipse(108, 58, 11, 11, { r: 0.04 }) + Sk.ellipse(32, 58, 3.5, 3.5) + Sk.ellipse(108, 58, 3.5, 3.5));
-    return { svg: s, w: 130, h: 66, lamp: [12, 40] };
+    var car = 'M8 54 L8 32 Q 9 27 18 26 L 32 10 Q 36 8 78 8 L 98 26 Q 126 28 133 36 L 135 54 Z';
+    W(g.wash, 10, 26, 122, 26, '#5F86C9', 0.85, 3);
+    W(g.wash, 34, 11, 60, 15, '#DCE7F3', 0.85, 2);
+    P(g.ink, car + Sk.line(62, 10, 62, 26, { over: 0.5 }) + Sk.line(20, 26, 98, 26, { over: 1 }) + Sk.line(104, 40, 128, 40, { over: 1 }));
+    P(g.ink, Sk.ellipse(32, 58, 11, 11, { r: 0.04 }) + Sk.ellipse(110, 58, 11, 11, { r: 0.04 }) + Sk.ellipse(32, 58, 3.5, 3.5) + Sk.ellipse(110, 58, 3.5, 3.5));
+    el('ellipse', { 'class': 'hl', cx: 131, cy: 36, rx: 3.5, ry: 3.5 }, s);
+    el('rect', { 'class': 'tl', x: 7, y: 31, width: 4, height: 8, rx: 1 }, s);
+    return { svg: s, w: 130, h: 66, lamp: [134, 36] };
   }
 
   var TRAFFIC = null;
@@ -2604,9 +2630,9 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       c.in.style.height = h.toFixed(1) + 'px';
       c.wr.style.animationDuration = period.toFixed(2) + 's';
       c.wr.style.animationDelay = (2.4 + c.i * period / n).toFixed(2) + 's';
-      var beam = c.in.querySelector('.beam');
-      beam.style.left = (w - 4).toFixed(1) + 'px';
-      beam.style.top = (c.v.lamp[1] / c.v.h * 100 - 12) + '%';
+      var beam = c.in.querySelector('.beam'), vb = c.v.svg.viewBox.baseVal;
+      beam.style.left = (c.v.lamp[0] / vb.width * w - 3).toFixed(1) + 'px';
+      beam.style.top = (c.v.lamp[1] / vb.height * 100 - 15) + '%';
     });
   }
 
@@ -2655,6 +2681,103 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     var on = BURST.classList.contains('ga');
     BURST.classList.toggle('ga', !on);
     BURST.classList.toggle('gb', on);
+  }
+
+  // ---------- A paper plane that flies through the page as you scroll ----------
+  // It weaves across the screen, turns to face the way it is going (so scrolling back
+  // up flies it home), leaves a short dotted trail, and hands over to the plane that
+  // loops round the post box in Contact.
+  var FLY = null;
+  function buildFlight() {
+    if (!MOTION) return;
+    var plane = div('page-plane');
+    var s = svgEl('-24 -20 48 40', plane);
+    el('path', { 'class': 'pl-body', d: 'M 20 0 L -18 -15 L -10 0 L -18 15 Z' }, s);
+    el('path', { 'class': 'pl-fold', d: 'M 20 0 L -10 0 L -14 8' }, s);
+    var dots = [];
+    for (var i = 0; i < 6; i++) dots.push(div('pp-dot'));
+    dots.forEach(function (d) { document.body.appendChild(d); });
+    document.body.appendChild(plane);
+    FLY = { plane: plane, dots: dots, hist: [], ang: 0, lastY: window.scrollY, dir: 1, shown: false, contactTop: Infinity };
+
+    // Kites rising behind the page: they climb as you scroll down, sway in the wind,
+    // and keep to the margins so they stay out of the reading column
+    var sky = div('sky-kites');
+    document.body.insertBefore(sky, document.body.firstChild);
+    var COLORS = ['#C25A6A', '#D9A23D', '#4A72B8', '#7C9A45', '#C0673A', '#8E5AA8', '#3F8C8C'];
+    var spots = [[3, 0.2, 1], [93, 0.55, 0.85], [9, 0.85, 0.7], [87, 0.1, 1.1], [5, 1.35, 0.9], [96, 1.2, 0.75], [12, 1.7, 1]];
+    FLY.kites = spots.map(function (p, i) {
+      var k = div('bk', sky);
+      k.style.left = p[0] + '%';
+      k.style.animationDuration = (3 + (i % 3) * 0.8) + 's';
+      k.style.animationDelay = (-i * 0.7) + 's';
+      var ks = svgEl('-20 -22 60 150', k);
+      el('path', { 'class': 'kite-body', d: 'M 0 -18 L 14 0 L 0 18 L -14 0 Z', fill: COLORS[i % COLORS.length] }, ks);
+      el('path', { 'class': 'kite-line', d: 'M 0 -18 L 0 18 M -14 0 L 14 0' }, ks);
+      el('path', { 'class': 'kite-tail', d: 'M 0 18 q 8 14 -2 26 q -10 12 2 24 q 10 12 -2 24' }, ks);
+      el('path', { 'class': 'kite-string', d: 'M 0 18 q 14 50 36 110' }, ks);
+      return { n: k, off: p[1], size: p[2] };
+    });
+    flightLayout();
+    window.addEventListener('resize', flightLayout);
+  }
+  function flightLayout() {
+    if (!FLY) return;
+    var c = document.getElementById('contact');
+    FLY.vw = window.innerWidth; FLY.vh = window.innerHeight;
+    FLY.contactTop = c ? offsetIn(c, null).y : Infinity;
+    FLY.narrow = FLY.vw < 760;
+    FLY.kites.forEach(function (k, i) {
+      k.n.style.display = FLY.narrow && i > 2 ? 'none' : '';
+      k.n.style.width = Math.round((FLY.narrow ? 40 : 70) * k.size) + 'px';
+    });
+  }
+  function flightUpdate(y, max) {
+    var F = FLY;
+    if (!F) return;
+    var vw = F.vw, vh = F.vh;
+    // The plane: one smooth path for the whole page, a weave across and a gentle bob
+    var t = max > 0 ? y / max : 0;
+    var waves = 5.5;
+    var x = vw * (0.5 + 0.4 * Math.sin(t * Math.PI * 2 * waves - Math.PI / 2));
+    var yy = vh * (0.42 + 0.14 * Math.sin(t * Math.PI * 2 * waves * 0.5 + 1.2));
+    // Where it is heading: along the path when you scroll down, back along it when you scroll up
+    if (Math.abs(y - F.lastY) > 0.5) F.dir = y > F.lastY ? 1 : -1;
+    F.lastY = y;
+    var dt = 0.0015;
+    var x2 = vw * (0.5 + 0.4 * Math.sin((t + dt) * Math.PI * 2 * waves - Math.PI / 2));
+    var y2 = vh * (0.42 + 0.14 * Math.sin((t + dt) * Math.PI * 2 * waves * 0.5 + 1.2));
+    var ang = Math.atan2((y2 - yy) * F.dir, (x2 - x) * F.dir) * 180 / Math.PI;
+    var d = ((ang - F.ang + 540) % 360) - 180;
+    F.ang += d * 0.35;
+    // Visible once you start scrolling; it lands as the post box comes into view
+    var show = y > vh * 0.25 && y + vh * 0.55 < F.contactTop;
+    if (show !== F.shown) {
+      F.shown = show; F.plane.classList.toggle('on', show);
+      F.dots.forEach(function (dd, i) { dd.style.opacity = show ? (0.55 - i * 0.07).toFixed(2) : 0; });
+    }
+    var sc = F.narrow ? 0.8 : 1;
+    // Position, heading and size use their own properties so the bob animation on transform rides on top
+    F.plane.style.translate = (x - 28).toFixed(1) + 'px ' + (yy - 23).toFixed(1) + 'px';
+    F.plane.style.rotate = F.ang.toFixed(1) + 'deg';
+    if (F.sc !== sc) { F.sc = sc; F.plane.style.scale = sc; }
+    // Dotted trail from where it has just been
+    var h = F.hist, last = h[0];
+    if (!last || Math.hypot(last[0] - x, last[1] - yy) > 16) {
+      h.unshift([x, yy]); if (h.length > F.dots.length + 1) h.pop();
+      F.dots.forEach(function (dd, i) {
+        var p = h[i + 1];
+        if (p) dd.style.translate = (p[0] - 2).toFixed(1) + 'px ' + (p[1] - 2).toFixed(1) + 'px';
+      });
+    }
+    // Kites climb: each moves up at its own pace and wraps round to rise again
+    var span = vh + 260;
+    F.kites.forEach(function (k, i) {
+      var speed = 0.22 + (i % 4) * 0.07;
+      var pos = ((k.off * span - y * speed) % span + span) % span - 160;
+      var r = Math.round(pos);
+      if (k.last !== r) { k.last = r; k.n.style.translate = '0 ' + r + 'px'; }
+    });
   }
 
   // ---------- Hero: the street builds itself, then moves in depth ----------
@@ -2771,6 +2894,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   drawBlueprints();
   drawPostbox();
   buildExtrasLife();
+  buildFlight();
   stripFilters();
   // The marquee, office and Tribal scene are drawn when you are about a screen away
   (function () {
@@ -2901,6 +3025,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       f.last = '';
     });
     if (HERO_FX) HERO_FX.h = HERO_FX.stage.offsetHeight;
+    flightLayout();
   }
   function runFx(y) {
     var vh = GEO.vh;
@@ -2928,6 +3053,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       if (MOTION) {
         heroApply();
         runFx(y);
+        flightUpdate(y, GEO.max);
       }
     });
   }
