@@ -221,6 +221,7 @@ svg.layer { display: block; }
 @media (max-height: 800px) and (min-width: 700px) { .hero .lede { display: none; } }
 @media (max-width: 1099px), (max-height: 760px) { .sign-hint { display: none; } }
 @media (max-width: 699px) and (max-height: 700px) { .hero .lede { display: none; } .role { margin-bottom: 18px; } }
+@media (max-width: 699px) and (max-height: 760px) { #games.on .walk-head .lede { display: none; } }
 @media (max-width: 699px) {
   .hero .lede { font-size: 1rem; margin-bottom: 16px; }
   .cta .btn { min-height: 44px; padding: 9px 18px; font-size: 1rem; }
@@ -309,7 +310,7 @@ svg.layer { display: block; }
 .walker.moving.step { translate: 0 -2px; }
 .w-fg { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; z-index: 4; pointer-events: none; }
 .fgi { position: absolute; display: block; overflow: visible; }
-.fgi.lamp { bottom: 0; height: calc(100% - 20px); width: auto; aspect-ratio: 90 / 440; translate: -46% 0; }
+.fgi.lamp { bottom: calc(var(--ground) - 4px); height: calc(100% - var(--ground) - 6px); width: auto; aspect-ratio: 90 / 440; translate: -46% 0; }
 .fgi.branch { top: -10px; height: clamp(110px, 20vh, 170px); width: auto; aspect-ratio: 320 / 210; }
 .games-grid .filters-row { display: flex; flex-wrap: wrap; justify-content: flex-end; margin: -8px 0 32px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -420,10 +421,10 @@ svg.layer { display: block; }
 @media (max-width: 560px) { .sticker .badge { display: none; } .sticker b { font-size: .92rem; margin-bottom: 0; } }
 
 /* Tribal Warfare: night falls over the hills */
-.tribal { position: relative; overflow: hidden; isolation: isolate; color: #F8F5EE; margin-top: clamp(80px, 10vw, 132px); padding: 0; min-height: max(640px, 100svh); display: flex; align-items: center; background: linear-gradient(180deg, #0B0F1E 0%, #172041 52%, #2C3760 100%); }
+.tribal { position: relative; overflow: hidden; isolation: isolate; color: #F8F5EE; margin-top: clamp(80px, 10vw, 132px); padding: 0; min-height: max(640px, 100svh); display: flex; align-items: flex-start; background: linear-gradient(180deg, #0B0F1E 0%, #172041 52%, #2C3760 100%); }
 .t-scene { position: absolute; inset: 0; z-index: -1; }
 .t-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
-.t-copy { padding-top: clamp(70px, 10vw, 120px); padding-bottom: clamp(70px, 10vw, 120px); width: 100%; }
+.t-copy { padding-top: clamp(64px, 11vh, 128px); padding-bottom: 40px; width: 100%; }
 .t-copy > div { max-width: 500px; }
 .tribal h2 { color: #F8F5EE; }
 .tribal h2 .uline path { stroke: #E5B450; }
@@ -504,11 +505,12 @@ svg.layer { display: block; }
 .pb-text { font-family: var(--hand); font-weight: 700; fill: #FFF3E0; }
 .postbox .letter rect { fill: #FFFFFF; stroke: #1F2233; stroke-width: 1.4; }
 .postbox .letter path { fill: none; stroke: #1F2233; stroke-width: 1.2; }
-.plane-sky { position: absolute; right: 2%; top: 0; width: min(40vw, 540px); height: auto; pointer-events: none; overflow: visible; }
+.pb-wrap { position: relative; }
+.plane-sky { position: absolute; right: -24px; bottom: calc(100% - 30px); width: 260px; height: auto; pointer-events: none; overflow: visible; }
 .plane-sky .trail { fill: none; stroke: rgba(31, 34, 51, 0.4); stroke-width: 2.2; stroke-dasharray: 2 10; stroke-linecap: round; }
 .plane-sky .pl-body { fill: #FFFFFF; stroke: #1F2233; stroke-width: 1.6; stroke-linejoin: round; }
 .plane-sky .pl-fold { fill: none; stroke: #1F2233; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 820px) { .contact .wrap { grid-template-columns: 1fr; } .postbox { width: 130px; } .plane-sky { width: 92vw; right: -20px; top: auto; bottom: 30px; opacity: .6; } }
+@media (max-width: 820px) { .contact .wrap { grid-template-columns: 1fr; } .pb-wrap { justify-self: start; } .postbox { width: 130px; } .plane-sky { left: 150px; right: auto; bottom: 30px; width: min(220px, calc(100vw - 190px)); } }
 footer { padding: 26px 0 40px; color: var(--ink-2); font-size: 1rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
@@ -695,7 +697,6 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
           <div class="cta">
             <a class="btn" href="#reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="currentColor"/></svg>Watch my gameplay</a>
             <a class="btn ghost" href="#games">See my games</a>
-            <p class="sign-hint">Every shop sign on this street is one of my games. Select one to look inside.<svg viewBox="0 0 50 70" aria-hidden="true"><path d="M8 4 C 30 10, 42 28, 34 62"/><path d="M26 53 L34 63 L43 54"/></svg></p>
           </div>
         </div>
       </div>
@@ -703,7 +704,6 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       <svg class="layer" id="h-lights" viewBox="0 0 2400 900" aria-hidden="true"></svg>
       <svg class="layer" id="h-near" viewBox="0 0 2400 900" aria-hidden="true"></svg>
       <svg class="layer" id="h-fg" viewBox="0 0 2400 900" role="group" aria-label="An auto-rickshaw on the road. It opens my game Drive Quest."></svg>
-      <a class="scroll-cue" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 V 19 M6 13 L12 19.5 L18 13"/></svg>Scroll down the street</a>
     </div>
   </section>
 
@@ -887,14 +887,6 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <svg class="plane-sky" viewBox="0 0 620 300" aria-hidden="true">
-      <path id="flight" class="trail" d="M -30 250 C 90 190, 170 262, 260 210 C 340 166, 352 88, 296 82 C 240 76, 236 150, 308 164 C 410 184, 480 96, 650 60"/>
-      <g class="plane">
-        <path class="pl-body" d="M 22 0 L -20 -16 L -12 0 L -20 16 Z"/>
-        <path class="pl-fold" d="M 22 0 L -12 0 L -16 9"/>
-        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto"><mpath href="#flight" xlink:href="#flight"/></animateMotion>
-      </g>
-    </svg>
     <div class="wrap">
       <div>
         <h2 id="contact-title">Need a gameplay programmer?</h2>
@@ -910,7 +902,17 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
           <li><a href="mailto:slinganagoudra@gmail.com">slinganagoudra@gmail.com</a></li>
         </ul>
       </div>
-      <svg class="postbox" id="postbox" viewBox="0 0 220 360" aria-hidden="true"></svg>
+      <div class="pb-wrap">
+        <svg class="plane-sky" viewBox="0 0 300 220" aria-hidden="true">
+          <path id="flight" class="trail" d="M 40 200 C 20 150, 60 110, 120 118 C 190 128, 200 60, 150 44 C 100 30, 90 96, 160 104 C 230 112, 260 60, 330 20"/>
+          <g class="plane">
+            <path class="pl-body" d="M 18 0 L -16 -13 L -10 0 L -16 13 Z"/>
+            <path class="pl-fold" d="M 18 0 L -10 0 L -13 7"/>
+            <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#flight" xlink:href="#flight"/></animateMotion>
+          </g>
+        </svg>
+        <svg class="postbox" id="postbox" viewBox="0 0 220 360" aria-hidden="true"></svg>
+      </div>
     </div>
   </section>
 </main>
@@ -1286,6 +1288,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   var CLOUD = 'M -64 12 Q -70 -6 -50 -10 Q -46 -32 -20 -28 Q -8 -46 16 -34 Q 34 -44 46 -24 Q 70 -22 64 0 Q 74 14 56 16 Z';
   function cloud(parent, x, y, s) {
     var o = el('g', { 'class': 'cloud', transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')' }, parent);
+    o.setAttribute('data-box', [x - 124 * s, y - 48 * s, x + 128 * s, y + 18 * s].map(Math.round).join(','));
     var dr = el('g', { 'class': 'drift' }, o);
     dr.style.animationDuration = (40 + Math.round(Sk.rand() * 30)) + 's';
     dr.style.animationDelay = (-Sk.rand() * 30).toFixed(1) + 's';
@@ -1295,6 +1298,8 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   }
   function birds(parent, list) {
     var flock = el('g', { 'class': 'flock' }, parent);
+    var xs = list.map(function (b) { return b[0]; }), ys = list.map(function (b) { return b[1]; });
+    flock.setAttribute('data-box', [Math.min.apply(0, xs) - 12, Math.min.apply(0, ys) - 30, Math.max.apply(0, xs) + 172, Math.max.apply(0, ys) + 4].join(','));
     list.forEach(function (b, i) {
       var o = el('g', { transform: 'translate(' + b[0] + ' ' + b[1] + ')' }, flock);
       var bird = el('g', { 'class': 'bird' }, o);
@@ -1450,7 +1455,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       var sc = el('circle', { cx: (Sk.rand() * 2400).toFixed(0), cy: (-300 + Sk.rand() * 700).toFixed(0), r: (0.9 + Sk.rand() * 1.8).toFixed(1) }, starG);
       sc.style.animationDelay = (-Sk.rand() * 4).toFixed(1) + 's';
     }
-    var sun = el('g', { 'class': 'sun' }, sky);
+    var sun = el('g', { 'class': 'sun', 'data-box': '1806,136,1934,264' }, sky);
     el('circle', { 'class': 'sun-disc', cx: 1870, cy: 200, r: 48 }, sun);
     el('path', { 'class': 'sun-ink', d: Sk.ellipse(1870, 200, 48, 48, { r: 0.02 }) }, sun);
     [[1390, 120, 0.9], [1700, 236, 1.05], [2160, 110, 0.95], [2330, 260, 0.7], [240, 190, 0.85]].forEach(function (c) { cloud(sky, c[0], c[1], c[2]); });
@@ -1576,7 +1581,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     P(rG.ink, dashes, 'faint');
 
     var cart = groups(fg, 'cart', true);
-    var cx0 = 860, cb = G + 46;
+    var cx0 = 700, cb = G + 46;
     W(cart.wash, cx0, cb - 70, 120, 44, PAINT.teal, 0.6, 3);
     W(cart.wash, cx0 - 6, cb - 118, 134, 16, PAINT.rose, 0.7, 3);
     P(cart.ink, Sk.rect(cx0, cb - 70, 120, 44, { over: 3 }) + Sk.ellipse(cx0 + 24, cb - 14, 13, 13, { r: 0.04 }) + Sk.ellipse(cx0 + 96, cb - 14, 13, 13, { r: 0.04 }));
@@ -1607,6 +1612,82 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     var puffs = el('g', { 'class': 'puffs' }, auto);
     for (var q2 = 0; q2 < 3; q2++) el('circle', { 'class': 'puff', cx: A.x + 114, cy: A.y - 16, r: 4 }, puffs);
     pressable(auto);
+  }
+
+  // Where the text really is (glyphs and buttons, not the full width of each block),
+  // in the box's own coordinates and ignoring any translate on the way.
+  function offsetIn(el, box) {
+    var x = 0, y = 0;
+    while (el && el !== box) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+    return { x: x, y: y };
+  }
+  function textBox(container, box) {
+    var b = { L: Infinity, R: -Infinity, T: Infinity, B: -Infinity, rects: [] };
+    function add(r, host) {
+      if (!r.width || !r.height) return;
+      var hr = host.getBoundingClientRect(), o = offsetIn(host, box);
+      var q = { l: o.x + r.left - hr.left, t: o.y + r.top - hr.top };
+      q.r = q.l + r.width; q.b = q.t + r.height;
+      b.rects.push(q);
+      b.L = Math.min(b.L, q.l); b.R = Math.max(b.R, q.r); b.T = Math.min(b.T, q.t); b.B = Math.max(b.B, q.b);
+    }
+    var tw = document.createTreeWalker(container, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    while ((n = tw.nextNode())) {
+      if (!n.nodeValue.trim() || !n.parentElement.offsetParent) continue;
+      if (n.parentElement.closest('.btn, .soon')) continue;
+      rg.selectNodeContents(n);
+      Array.prototype.forEach.call(rg.getClientRects(), function (r) { add(r, n.parentElement); });
+    }
+    container.querySelectorAll('.btn, .soon').forEach(function (e) { if (e.offsetParent) add(e.getBoundingClientRect(), e); });
+    return b;
+  }
+  // Frame a scene (W x H units, ground at the bottom) inside box so that nothing listed in
+  // items ([x1, x2, top] in scene units) rises into the text. Wide screens keep the whole
+  // street in view; tall phone screens zoom in and gain sky. If the screen is too short,
+  // the box grows instead of the street shrinking to nothing.
+  function fitScene(o) {
+    o.box.style.height = '';
+    var Ws = o.box.clientWidth, Hs = o.box.clientHeight;
+    if (!Ws || !Hs) return null;
+    var M = 60, portrait = Ws / Hs < 1.1;
+    var sCover = Ws / (o.W - 2 * M);
+    var sDef = Math.max(sCover, Math.min(Ws / o.minW, Hs / o.H));
+    var sMin = Math.max(sCover, portrait ? Math.min(sDef, Ws / o.maxW) : sDef * 0.82);
+    var focus = portrait ? o.focusNarrow : o.focusWide;
+    var tb = o.text ? textBox(o.text, o.box) : null;
+    function x0For(sc) { var vw = Ws / sc; return Math.max(M, Math.min(o.W - M - vw, focus - vw / 2)); }
+    function topUnder(sc) {
+      if (!tb) return o.H;
+      var x0 = x0For(sc), a = x0 + (tb.L - 16) / sc, b = x0 + (tb.R + 16) / sc, top = o.defTop;
+      o.items.forEach(function (it) { if (it[1] > a && it[0] < b) top = Math.min(top, it[2]); });
+      return top;
+    }
+    var sc = sDef, gap = o.gap || 24;
+    if (tb) {
+      for (var k = 0; k < 4; k++) {
+        var fit = (Hs - tb.B - gap) / (o.H - topUnder(sc));
+        if (fit >= sc - 1e-4) break;
+        sc = Math.max(fit, sMin);
+      }
+      var need = tb.B + gap + (o.H - topUnder(sc)) * sc;
+      if (need > Hs + 1) { Hs = Math.ceil(need); o.box.style.height = Hs + 'px'; }
+    }
+    var visW = Ws / sc, visH = Hs / sc, x0 = x0For(sc), y0 = o.H - visH;
+    o.svgs.forEach(function (v) {
+      v.setAttribute('viewBox', x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + visW.toFixed(1) + ' ' + visH.toFixed(1));
+      v.setAttribute('preserveAspectRatio', 'xMidYMax slice');
+    });
+    return { sc: sc, x0: x0, y0: y0, tb: tb };
+  }
+  // Hide sky decorations (clouds, birds, the sun) that would sit behind the text.
+  function declutter(cam, scope) {
+    if (!cam || !cam.tb) return;
+    document.querySelectorAll(scope + ' [data-box]').forEach(function (n) {
+      var b = n.getAttribute('data-box').split(',').map(Number);
+      var l = (b[0] - cam.x0) * cam.sc, t = (b[1] - cam.y0) * cam.sc, r = (b[2] - cam.x0) * cam.sc, bt = (b[3] - cam.y0) * cam.sc;
+      var hit = cam.tb.rects.some(function (q) { return l < q.r + 14 && r > q.l - 14 && t < q.b + 14 && bt > q.t - 14; });
+      n.style.display = hit ? 'none' : '';
+    });
   }
 
   // Keep the scene framed on any screen: wide screens see the whole street,
@@ -1732,14 +1813,16 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     el('text', fitText({ x: x + w / 2, y: sy + 29, 'text-anchor': 'middle', 'font-size': 26 }, label, 26, w - 52), sign).textContent = label;
   }
 
-  function drawSkyStrip(svg, Wd, H) {
+  function drawSkyStrip(svg, Wd, H, room) {
     svg.setAttribute('viewBox', '0 0 ' + Wd + ' ' + H);
     svg.setAttribute('width', Wd); svg.setAttribute('height', H);
     Sk.seed(31);
-    for (var x = 80; x < Wd; x += 260 + Sk.rand() * 260) cloud(svg, x, 40 + Sk.rand() * 70, 0.7 + Sk.rand() * 0.5);
+    var cs = Math.max(0.45, Math.min(1, room / 300));
+    for (var x = 80; x < Wd; x += 260 + Sk.rand() * 260) cloud(svg, x, (26 + Sk.rand() * 40) * cs + 14, (0.7 + Sk.rand() * 0.5) * cs);
+    if (room < 240) return;
     var KITES = ['#C25A6A', '#D9A23D', '#4A72B8', '#7C9A45', '#C0673A'];
     for (var kx = 300, k = 0; kx < Wd; kx += 700 + Sk.rand() * 500, k++) {
-      var ky = 60 + Sk.rand() * 60, kg = el('g', { 'class': 'kite', transform: 'translate(' + kx.toFixed(0) + ' ' + ky.toFixed(0) + ')' }, svg);
+      var ky = 50 + Sk.rand() * 40, kg = el('g', { 'class': 'kite', transform: 'translate(' + kx.toFixed(0) + ' ' + ky.toFixed(0) + ')' }, svg);
       var kin = el('g', { 'class': 'kite-in' }, kg);
       kin.style.animationDelay = (-k * 0.9).toFixed(1) + 's';
       el('path', { d: 'M 0 -18 L 14 0 L 0 18 L -14 0 Z', fill: KITES[k % KITES.length], 'class': 'kite-body' }, kin);
@@ -1836,7 +1919,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     var groundY = sh - ground;
     // Sky strip, far skyline and foreground props, each sized for its own speed
     var skyW = Math.round(vw + w.travel * 0.15 + 200), farW = Math.round(vw + w.travel * 0.45 + 200);
-    w.sky.innerHTML = ''; var skySvg = el('svg', { 'aria-hidden': 'true' }, w.sky); drawSkyStrip(skySvg, skyW, 220);
+    w.sky.innerHTML = ''; var skySvg = el('svg', { 'aria-hidden': 'true' }, w.sky); drawSkyStrip(skySvg, skyW, Math.round(Math.min(220, groundY * 0.6)), groundY);
     w.far.innerHTML = ''; var farSvg = el('svg', { 'aria-hidden': 'true' }, w.far); drawFarStrip(farSvg, farW, Math.max(200, Math.round(groundY * 0.62)));
     w.fg.innerHTML = '';
     for (var i = -1; i < w.slots.length; i++) {
@@ -2136,26 +2219,12 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     drawHero();
     var svgs = ['#h-skywash', '#h-sky', '#h-far', '#h-mid', '#h-lights', '#h-near', '#h-fg'].map($);
     var copy = $('#h-text .wrap');
+    // The highest drawing over each stretch of the street: [from x, to x, top y]
+    var HERO_ITEMS = [[1350, 1650, 318], [1736, 1944, 398], [2100, 2200, 486], [520, 560, 466], [1230, 1270, 466], [1930, 1970, 466], [560, 720, 560], [130, 370, 540]];
+    var lastCam = null;
     function cam() {
-      stage.style.height = '';
-      var Ws = stage.clientWidth, Hs = stage.clientHeight;
-      if (!Ws || !Hs) return;
-      if (Ws / Hs >= 1.1) { sceneCamera(svgs, HERO.W, HERO.H, 1200, 1500, stage, 560); }
-      else {
-        // Portrait: the text sits above the street, so frame the street to start below it.
-        // SKY_TOP is the tip of the Charminar's minarets, the highest thing on the skyline.
-        var SKY_TOP = 326, span = HERO.H - SKY_TOP;
-        var T = copy.offsetTop + copy.offsetHeight + 20;
-        var sDef = Math.min(Ws / 560, Hs / HERO.H), sMin = Math.min(sDef, Ws / 760);
-        var sc = Math.min(sDef, (Hs - T) / span);
-        if (sc < sMin) { sc = sMin; Hs = Math.ceil(T + span * sc); stage.style.height = Hs + 'px'; }
-        var visW = Ws / sc, visH = Hs / sc;
-        var x0 = Math.max(60, Math.min(HERO.W - 60 - visW, 1500 - visW / 2)), y0 = HERO.H - visH;
-        svgs.forEach(function (v) {
-          v.setAttribute('viewBox', x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + visW.toFixed(1) + ' ' + visH.toFixed(1));
-          v.setAttribute('preserveAspectRatio', 'xMidYMax slice');
-        });
-      }
+      lastCam = fitScene({ box: stage, svgs: svgs, W: HERO.W, H: HERO.H, minW: 560, maxW: 760, focusWide: 1200, focusNarrow: 1500, text: copy, items: HERO_ITEMS, defTop: 476, gap: 22 });
+      declutter(lastCam, '#h-sky');
       if (HERO_FX) HERO_FX.h = stage.offsetHeight;
     }
     HERO_CAM = cam;
@@ -2174,7 +2243,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       { el: $('#h-skywash'), k: 0.62, d: 5 },
       { el: $('#h-sky'), k: 0.62, d: 5 },
       { el: $('#h-far'), k: 0.46, d: 12 },
-      { el: $('#h-text'), k: 0.74, d: 9 },
+      { el: $('#h-text'), k: 0, d: 9 },
       { el: $('#h-mid'), k: 0.07, d: 20 },
       { el: $('#h-lights'), k: 0.07, d: 20 },
       { el: $('#h-near'), k: 0.035, d: 30 },
@@ -2245,8 +2314,13 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   drawBlueprints();
   drawPostbox();
   var TRIBAL_SVGS = ['#t-stars', '#t-sun', '#t-m1', '#t-m2', '#t-fx', '#t-emblem', '#t-m3'].map($).filter(Boolean);
-  function tribalCam() { var box = $('#tribal .t-scene'); if (box) sceneCamera(TRIBAL_SVGS, 1600, 900, 800, 1010, box, 760); }
+  var TRIBAL_ITEMS = [[800, 1220, 318], [840, 1160, 400]];
+  function tribalCam() {
+    var box = $('#tribal'), copy = $('#tribal .t-copy');
+    if (box) fitScene({ box: box, svgs: TRIBAL_SVGS, W: 1600, H: 900, minW: 760, maxW: 900, focusWide: 800, focusNarrow: 1010, text: copy, items: TRIBAL_ITEMS, defTop: 552, gap: 28 });
+  }
   tribalCam();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tribalCam);
 
   // ---------- Wayfinding ----------
   // 1. Each section heading gets a brush stroke that paints itself as you arrive.
@@ -2332,14 +2406,14 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       n.classList.toggle('lit3', m.e > 0.94);
     });
     fx('#tribal', function (n, m) {
-      var h = m.r.height, q = m.p - 0.5;
+      var h = m.r.height, q = m.p - 0.5, a = Math.abs(q);
       tl(T.stars, q * h * 0.34);
-      tl(T.sun, (1 - m.e) * h * 0.36 + q * h * 0.22);
-      tl(T.m1, q * h * 0.2);
-      tl(T.m2, q * h * 0.1);
-      tl(T.fx, q * h * 0.1);
-      tl(T.em, q * h * 0.28, ' scale(' + (0.9 + 0.1 * m.e).toFixed(3) + ')');
-      tl(T.m3, q * h * -0.04);
+      tl(T.sun, (1 - m.e) * h * 0.3 + a * h * 0.2);
+      tl(T.m1, a * h * 0.2);
+      tl(T.m2, a * h * 0.12);
+      tl(T.fx, a * h * 0.12);
+      tl(T.em, a * h * 0.26);
+      tl(T.m3, a * h * 0.04);
     });
     Object.keys(T).forEach(function (k) { if (T[k]) T[k].style.willChange = 'transform'; });
   } else if (office) {
