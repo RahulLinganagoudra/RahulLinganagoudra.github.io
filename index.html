@@ -198,6 +198,11 @@ footer .to-top svg path { fill: none; stroke: currentColor; stroke-width: 2.4; s
 .theme-btn:hover { border-color: var(--ink); }
 .theme-btn svg { width: 22px; height: 22px; }
 .theme-btn .sun { display: none; }
+.plane-btn[hidden] { display: none; }
+.plane-btn .slash { opacity: 0; transition: opacity .2s; }
+.plane-btn[aria-pressed="false"] { color: var(--ink-2); }
+.plane-btn[aria-pressed="false"] .slash { opacity: 1; }
+@media (max-width: 400px) { .right { gap: 8px; } .site-nav { gap: 7px; } .theme-btn { width: 38px; height: 38px; } .theme-btn svg { width: 20px; height: 20px; } }
 :root[data-theme="dark"] .theme-btn .sun { display: block; }
 :root[data-theme="dark"] .theme-btn .moon { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .sun { display: block; } :root:not([data-theme="light"]) .theme-btn .moon { display: none; } }
@@ -228,17 +233,17 @@ svg.layer { display: block; }
 .veh-in .hl { fill: #FFE6A0; stroke: var(--ink); stroke-width: .8; }
 .veh-in .tl { fill: #D9534F; stroke: var(--ink); stroke-width: .6; }
 /* Kites rising behind the page, and the paper plane that flies through it */
-.sky-kites { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: .92; }
+.sky-kites { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; opacity: .92; }
 main, footer { position: relative; z-index: 1; }
-.bk { position: absolute; top: 0; will-change: translate, transform; transform-origin: 33% 12%; }
+.bk { position: absolute; top: 0; translate: 0 110vh; will-change: translate, transform; transform-origin: 33% 12%; }
 .bk svg { display: block; width: 100%; height: auto; overflow: visible; }
 .kite-tail { fill: none; stroke: var(--ink); stroke-width: 1; opacity: .6; }
-.page-plane { position: fixed; left: 0; top: 0; width: 56px; height: 46px; z-index: 25; pointer-events: none; opacity: 0; transition: opacity .45s; will-change: translate, rotate, transform; }
+.page-plane { position: fixed; left: 0; top: 0; width: 56px; height: 46px; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .45s; will-change: translate, rotate, transform; }
 .page-plane.on { opacity: 1; }
 .page-plane svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(2px 3px 0 rgba(31, 34, 51, 0.18)); }
 .page-plane .pl-body { fill: #FFFFFF; stroke: #1F2233; stroke-width: 1.6; stroke-linejoin: round; }
 .page-plane .pl-fold { fill: none; stroke: #1F2233; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.pp-dot { position: fixed; left: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); z-index: 24; pointer-events: none; opacity: 0; will-change: translate; }
+.pp-dot { position: fixed; left: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); z-index: 59; pointer-events: none; opacity: 0; will-change: translate; }
 .beam { position: absolute; width: 80%; height: 30%; background: radial-gradient(ellipse at 0 50%, rgba(255, 228, 150, 0.85), transparent 70%); opacity: var(--lamp-op); }
 #h-mid .sign.link, #h-fg .auto { pointer-events: auto; cursor: pointer; }
 .sign-face { transform-box: fill-box; transform-origin: 50% 0; pointer-events: none; }
@@ -706,7 +711,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   .shoot.s2 { animation: shoot 11s linear 7.5s infinite; }
   .t-flies i { animation: firefly 7s ease-in-out infinite alternate, blink-f 2s ease-in-out infinite alternate; }
   .gear.g1 { animation: spin 48s linear infinite; }
-  .bk { animation: kite-sway 3.4s ease-in-out infinite alternate; }
+  .bk { animation: kite-rise var(--rise, 30s) linear infinite, kite-sway var(--sw, 3.4s) ease-in-out infinite alternate; animation-delay: var(--rd, 0s), var(--sd, 0s); }
   .page-plane { animation: pp-bob 2.4s ease-in-out infinite alternate; }
   .gear.g2 { animation: spin 36s linear infinite reverse; }
   /* Sections you can't see stop animating */
@@ -744,6 +749,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
 @keyframes firefly { from { transform: translate(0, 0); } to { transform: translate(28px, -36px); } }
 @keyframes blink-f { from { opacity: .15; } to { opacity: 1; } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes kite-rise { from { translate: 0 calc(100vh + 30px); } to { translate: 0 -300px; } }
 @keyframes kite-sway { from { transform: translateX(-5px) rotate(-7deg); } to { transform: translateX(5px) rotate(6deg); } }
 @keyframes pp-bob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
 @keyframes layer-in { from { opacity: 0; translate: 0 50px; } }
@@ -805,6 +811,9 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark theme">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.6 8.6 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="theme-btn plane-btn" id="plane-btn" aria-label="Paper plane" aria-pressed="true" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3.5 2.8 10.6l7 2.7 2.7 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M21 3.5 9.8 13.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g class="slash" fill="none" stroke-linecap="round"><path d="M4.5 4.5 19.5 19.5" stroke="var(--surface)" stroke-width="5"/><path d="M4.5 4.5 19.5 19.5" stroke="currentColor" stroke-width="2"/></g></svg>
       </button>
       <a class="btn cv-btn" href="https://ebb8c3c4-c061-480a-b80f-6ccabb6e0807.usrfiles.com/ugd/dc4efa_d76c09e4401145658bf127a1fc898909.pdf" target="_blank" rel="noopener">CV</a>
     </div>
@@ -2683,11 +2692,13 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     BURST.classList.toggle('gb', on);
   }
 
-  // ---------- A paper plane that flies through the page as you scroll ----------
-  // It weaves across the screen, turns to face the way it is going (so scrolling back
-  // up flies it home), leaves a short dotted trail, and hands over to the plane that
-  // loops round the post box in Contact.
+  // ---------- A paper plane that follows your pointer, and kites rising behind the page ----------
+  // The plane chases the pointer with easing. It always flies forward along its heading
+  // and can only turn so fast, so a sudden change of direction becomes a smooth arc
+  // instead of a flip. On touch screens it follows your finger, then fades away.
+  // The plane button in the header turns it off (remembered on this device).
   var FLY = null;
+  var REST = 44;  // how far behind the pointer the plane settles, in px
   function buildFlight() {
     if (!MOTION) return;
     var plane = div('page-plane');
@@ -2698,85 +2709,142 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     for (var i = 0; i < 6; i++) dots.push(div('pp-dot'));
     dots.forEach(function (d) { document.body.appendChild(d); });
     document.body.appendChild(plane);
-    FLY = { plane: plane, dots: dots, hist: [], ang: 0, lastY: window.scrollY, dir: 1, shown: false, contactTop: Infinity };
+    var off = false;
+    try { off = localStorage.getItem('plane') === 'off'; } catch (e) {}
+    FLY = { plane: plane, dots: dots, trail: [], x: 0, y: 0, cx: 0, cy: 0, ang: 0, has: false, shown: false, raf: 0, t: 0, off: off, ht: 0, sc: 0 };
 
-    // Kites rising behind the page: they climb as you scroll down, sway in the wind,
-    // and keep to the margins so they stay out of the reading column
+    function aim(x, y, touch) {
+      var F = FLY;
+      if (F.off) return;
+      F.cx = x; F.cy = y;
+      if (!F.has) { F.has = true; F.x = x - REST - 40; F.y = y + 24; F.ang = Math.atan2(F.cy - F.y, F.cx - F.x) * 180 / Math.PI; }
+      clearTimeout(F.ht);
+      if (touch) F.ht = setTimeout(function () { planeShow(false); }, 1800);
+      planeShow(true);
+      planeWake();
+    }
+    window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') aim(e.clientX, e.clientY, false); }, { passive: true });
+    function onTouch(e) { var t = e.touches[0]; if (t) aim(t.clientX, t.clientY, true); }
+    window.addEventListener('touchstart', onTouch, { passive: true });
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) planeShow(false); });
+    window.addEventListener('blur', function () { planeShow(false); });
+
+    // The on/off button in the header
+    var btn = document.getElementById('plane-btn');
+    if (btn) {
+      btn.hidden = false;
+      var sync = function () {
+        btn.setAttribute('aria-pressed', String(!FLY.off));
+        btn.title = FLY.off ? 'Show the paper plane' : 'Hide the paper plane';
+      };
+      sync();
+      btn.addEventListener('click', function () {
+        FLY.off = !FLY.off;
+        try { localStorage.setItem('plane', FLY.off ? 'off' : 'on'); } catch (e) {}
+        if (FLY.off) planeShow(false);
+        sync();
+      });
+    }
+
+    // Kites rising up the page on their own: each climbs from below the screen to past
+    // the top, sways in the wind, then starts again. They fly in the side margins, in
+    // front of the sections, so no section background ever hides them mid-climb.
     var sky = div('sky-kites');
-    document.body.insertBefore(sky, document.body.firstChild);
+    document.body.appendChild(sky);
     var COLORS = ['#C25A6A', '#D9A23D', '#4A72B8', '#7C9A45', '#C0673A', '#8E5AA8', '#3F8C8C'];
-    var spots = [[3, 0.2, 1], [93, 0.55, 0.85], [9, 0.85, 0.7], [87, 0.1, 1.1], [5, 1.35, 0.9], [96, 1.2, 0.75], [12, 1.7, 1]];
+    // side, place across the margin (0 to 1), seconds to climb, start point (0 to 1), size
+    var spots = [['L', 0.3, 26, 0.1, 1], ['R', 0.6, 31, 0.55, 0.85], ['L', 0.75, 35, 0.8, 0.75], ['R', 0.2, 24, 0.3, 1], ['L', 0.1, 29, 0.45, 0.9], ['R', 0.85, 34, 0.9, 0.8], ['R', 0.45, 27, 0.05, 0.95]];
     FLY.kites = spots.map(function (p, i) {
       var k = div('bk', sky);
-      k.style.left = p[0] + '%';
-      k.style.animationDuration = (3 + (i % 3) * 0.8) + 's';
-      k.style.animationDelay = (-i * 0.7) + 's';
+      k.style.setProperty('--rise', p[2] + 's');
+      k.style.setProperty('--rd', (-p[3] * p[2]).toFixed(1) + 's');
+      k.style.setProperty('--sw', (3 + (i % 3) * 0.8) + 's');
+      k.style.setProperty('--sd', (-i * 0.7) + 's');
       var ks = svgEl('-20 -22 60 150', k);
       el('path', { 'class': 'kite-body', d: 'M 0 -18 L 14 0 L 0 18 L -14 0 Z', fill: COLORS[i % COLORS.length] }, ks);
       el('path', { 'class': 'kite-line', d: 'M 0 -18 L 0 18 M -14 0 L 14 0' }, ks);
       el('path', { 'class': 'kite-tail', d: 'M 0 18 q 8 14 -2 26 q -10 12 2 24 q 10 12 -2 24' }, ks);
       el('path', { 'class': 'kite-string', d: 'M 0 18 q 14 50 36 110' }, ks);
-      return { n: k, off: p[1], size: p[2] };
+      return { n: k, side: p[0], at: p[1], size: p[4] };
     });
     flightLayout();
     window.addEventListener('resize', flightLayout);
   }
-  function flightLayout() {
-    if (!FLY) return;
-    var c = document.getElementById('contact');
-    FLY.vw = window.innerWidth; FLY.vh = window.innerHeight;
-    FLY.contactTop = c ? offsetIn(c, null).y : Infinity;
-    FLY.narrow = FLY.vw < 760;
-    FLY.kites.forEach(function (k, i) {
-      k.n.style.display = FLY.narrow && i > 2 ? 'none' : '';
-      k.n.style.width = Math.round((FLY.narrow ? 40 : 70) * k.size) + 'px';
-    });
-  }
-  function flightUpdate(y, max) {
+  function planeShow(on) {
     var F = FLY;
-    if (!F) return;
-    var vw = F.vw, vh = F.vh;
-    // The plane: one smooth path for the whole page, a weave across and a gentle bob
-    var t = max > 0 ? y / max : 0;
-    var waves = 5.5;
-    var x = vw * (0.5 + 0.4 * Math.sin(t * Math.PI * 2 * waves - Math.PI / 2));
-    var yy = vh * (0.42 + 0.14 * Math.sin(t * Math.PI * 2 * waves * 0.5 + 1.2));
-    // Where it is heading: along the path when you scroll down, back along it when you scroll up
-    if (Math.abs(y - F.lastY) > 0.5) F.dir = y > F.lastY ? 1 : -1;
-    F.lastY = y;
-    var dt = 0.0015;
-    var x2 = vw * (0.5 + 0.4 * Math.sin((t + dt) * Math.PI * 2 * waves - Math.PI / 2));
-    var y2 = vh * (0.42 + 0.14 * Math.sin((t + dt) * Math.PI * 2 * waves * 0.5 + 1.2));
-    var ang = Math.atan2((y2 - yy) * F.dir, (x2 - x) * F.dir) * 180 / Math.PI;
-    var d = ((ang - F.ang + 540) % 360) - 180;
-    F.ang += d * 0.35;
-    // Visible once you start scrolling; it lands as the post box comes into view
-    var show = y > vh * 0.25 && y + vh * 0.55 < F.contactTop;
-    if (show !== F.shown) {
-      F.shown = show; F.plane.classList.toggle('on', show);
-      F.dots.forEach(function (dd, i) { dd.style.opacity = show ? (0.55 - i * 0.07).toFixed(2) : 0; });
-    }
+    if (!F || on === F.shown) return;
+    F.shown = on;
+    F.plane.classList.toggle('on', on);
+    if (!on) { F.trail.length = 0; F.dots.forEach(function (d) { d._o = 0; d.style.opacity = 0; }); }
+  }
+  function planeWake() {
+    if (FLY.raf) return;
+    FLY.t = 0;
+    FLY.raf = requestAnimationFrame(planeStep);
+  }
+  function planeStep(now) {
+    var F = FLY;
+    F.raf = 0;
+    var dt = F.t ? Math.min(0.05, (now - F.t) / 1000) : 1 / 60;
+    F.t = now;
+    var dx = F.cx - F.x, dy = F.cy - F.y, dist = Math.hypot(dx, dy);
+    // Turn towards the pointer, gently, and at most 300 degrees a second
+    var want = Math.atan2(dy, dx) * 180 / Math.PI;
+    var d = ((want - F.ang + 540) % 360) - 180;
+    var near = Math.min(1, Math.max(0, (dist - REST * 0.6) / 50));  // hardly turn when right by the pointer
+    var turn = d * (1 - Math.exp(-dt * 6)) * near, lim = 300 * dt;
+    turn = Math.max(-lim, Math.min(lim, turn));
+    F.ang += turn;
+    // Fly forward along the heading, slowing as it reaches its spot behind the pointer
+    var gap = dist - REST;
+    var speed = gap > 0 ? Math.min(gap * 3.2, 1600) : 0;
+    speed *= 0.3 + 0.7 * Math.max(0, Math.cos(d * Math.PI / 180));
+    var r = F.ang * Math.PI / 180;
+    F.x += Math.cos(r) * speed * dt;
+    F.y += Math.sin(r) * speed * dt;
     var sc = F.narrow ? 0.8 : 1;
-    // Position, heading and size use their own properties so the bob animation on transform rides on top
-    F.plane.style.translate = (x - 28).toFixed(1) + 'px ' + (yy - 23).toFixed(1) + 'px';
-    F.plane.style.rotate = F.ang.toFixed(1) + 'deg';
     if (F.sc !== sc) { F.sc = sc; F.plane.style.scale = sc; }
-    // Dotted trail from where it has just been
-    var h = F.hist, last = h[0];
-    if (!last || Math.hypot(last[0] - x, last[1] - yy) > 16) {
-      h.unshift([x, yy]); if (h.length > F.dots.length + 1) h.pop();
+    F.plane.style.translate = (F.x - 28).toFixed(1) + 'px ' + (F.y - 23).toFixed(1) + 'px';
+    F.plane.style.rotate = F.ang.toFixed(1) + 'deg';
+    // A short dotted trail that fades as soon as the plane slows down
+    var tr = F.trail, last = tr[0];
+    if (F.shown && (!last || Math.hypot(last.x - F.x, last.y - F.y) > 15)) {
+      tr.unshift({ x: F.x, y: F.y, t: now });
+      if (tr.length > F.dots.length + 1) tr.pop();
       F.dots.forEach(function (dd, i) {
-        var p = h[i + 1];
-        if (p) dd.style.translate = (p[0] - 2).toFixed(1) + 'px ' + (p[1] - 2).toFixed(1) + 'px';
+        var p = tr[i + 1];
+        if (p) dd.style.translate = (p.x - 2).toFixed(1) + 'px ' + (p.y - 2).toFixed(1) + 'px';
       });
     }
-    // Kites climb: each moves up at its own pace and wraps round to rise again
-    var span = vh + 260;
-    F.kites.forEach(function (k, i) {
-      var speed = 0.22 + (i % 4) * 0.07;
-      var pos = ((k.off * span - y * speed) % span + span) % span - 160;
-      var r = Math.round(pos);
-      if (k.last !== r) { k.last = r; k.n.style.translate = '0 ' + r + 'px'; }
+    var fading = false;
+    F.dots.forEach(function (dd, i) {
+      var p = tr[i + 1];
+      var o = p ? Math.max(0, 0.5 * (1 - (now - p.t) / 700) - i * 0.05) : 0;
+      if (o > 0) fading = true;
+      if (dd._o !== o) { dd._o = o; dd.style.opacity = o.toFixed(2); }
+    });
+    // Sleep once it has settled and the trail has gone
+    if (speed > 2 || Math.abs(turn) > 0.03 || fading) F.raf = requestAnimationFrame(planeStep);
+  }
+  function flightLayout() {
+    if (!FLY) return;
+    var vw = window.innerWidth;
+    FLY.vw = vw; FLY.vh = window.innerHeight;
+    FLY.narrow = vw < 760;
+    // The free space either side of the content column
+    var w = document.querySelector('main .wrap'), m = 0;
+    if (w) { var cs = getComputedStyle(w); m = w.getBoundingClientRect().left + parseFloat(cs.paddingLeft) - 6; }
+    var wide = m >= 64;
+    FLY.kites.forEach(function (k, i) {
+      var n = k.n;
+      if (!wide && i > 1) { n.style.display = 'none'; return; }
+      n.style.display = '';
+      var size = wide ? Math.round(Math.min(68, m - 16) * k.size) : 36;
+      n.style.width = size + 'px';
+      // Narrow screens: two small kites hug the very edges, inside the page padding
+      var x = wide ? 8 + (m - 16 - size) * k.at : -6;
+      n.style.left = (k.side === 'L' ? x : vw - (wide ? x + size : 25)).toFixed(0) + 'px';
     });
   }
 
@@ -3053,7 +3121,6 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       if (MOTION) {
         heroApply();
         runFx(y);
-        flightUpdate(y, GEO.max);
       }
     });
   }
