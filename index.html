@@ -57,6 +57,8 @@
   --wrap: 1160px;
   --gutter: clamp(20px, 5vw, 56px);
   --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  --sun: #F2C14E;
+  --cloud: rgba(255, 255, 255, 0.92);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -67,6 +69,7 @@
   --b-play-bg: rgba(167, 197, 108, 0.2); --b-play-fg: #C4E296; --b-itch-bg: rgba(238, 154, 110, 0.2); --b-itch-fg: #F7B996;
   --b-lab-bg: rgba(143, 177, 242, 0.2); --b-lab-fg: #BCD1F8; --b-off-bg: rgba(241, 236, 226, 0.1); --b-off-fg: #CDCFD9; --b-vid-bg: #F1ECE2; --b-vid-fg: #161925;
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sun: #EDE5CF; --cloud: rgba(241, 236, 226, 0.08);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -78,6 +81,7 @@
     --b-play-bg: rgba(167, 197, 108, 0.2); --b-play-fg: #C4E296; --b-itch-bg: rgba(238, 154, 110, 0.2); --b-itch-fg: #F7B996;
     --b-lab-bg: rgba(143, 177, 242, 0.2); --b-lab-fg: #BCD1F8; --b-off-bg: rgba(241, 236, 226, 0.1); --b-off-fg: #CDCFD9; --b-vid-bg: #F1ECE2; --b-vid-fg: #161925;
     --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --sun: #EDE5CF; --cloud: rgba(241, 236, 226, 0.08);
     color-scheme: dark;
   }
 }
@@ -211,6 +215,16 @@ section { padding: clamp(72px, 9vw, 120px) 0 0; }
 #street.drawing .washes { transition: opacity 1s ease 1.4s; }
 #street.drawing .sign text, #street.drawing .auto text { transition: opacity .8s ease 1s; }
 #street.drawing .poster { transition: opacity .8s ease 1.6s; }
+#street .sun-disc { fill: var(--sun); }
+#street .sun-ink, #street .cloud-ink { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; opacity: .6; }
+#street .cloud-fill { fill: var(--cloud); }
+#street .bird path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#street .glows { mix-blend-mode: var(--wash-blend); }
+#street .glows rect { fill: #F2B83E; opacity: .4; }
+#street .bulb { fill: var(--ochre); stroke: var(--ink); stroke-width: .8; }
+#street .puff { fill: var(--ink); opacity: 0; }
+#street.pre .far, #street.pre .glows, #street.pre .bulbs, #street.pre .puffs { opacity: 0; }
+#street.drawing .far, #street.drawing .glows, #street.drawing .bulbs { transition: opacity 1s ease 1.6s; }
 @media (min-width: 981px) { .street-hint { margin-left: var(--gutter); } }
 @media (max-width: 980px) { .street-hint { padding: 0 var(--gutter); } }
 
@@ -402,7 +416,72 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
 .dlg-side .built { color: var(--ink-2); margin: 4px 0 0; }
 @media (max-width: 700px) { .dlg-body { grid-template-columns: 1fr; } }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } }
+/* Paper plane looping through the contact band */
+.band-contact { position: relative; overflow: hidden; }
+.band-contact .wrap { position: relative; z-index: 1; }
+.plane-sky { position: absolute; right: -10px; bottom: 24px; width: min(44vw, 560px); height: auto; pointer-events: none; overflow: visible; }
+.plane-sky .trail { fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 2.2; stroke-dasharray: 2 10; stroke-linecap: round; }
+.plane-sky .pl-body { fill: #FFFFFF; stroke: #1F2233; stroke-width: 1.6; stroke-linejoin: round; }
+.plane-sky .pl-fold { fill: none; stroke: #1F2233; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 900px) { .plane-sky { width: 96vw; bottom: 4px; right: -24px; opacity: .55; } .band-contact { padding-bottom: 180px; } }
+.emblem .embers circle { fill: #E5B450; opacity: .6; }
+
+/* Idle motion: the page breathes while you read */
+@media (prefers-reduced-motion: no-preference) {
+  #street .drift { animation: drift 46s ease-in-out infinite alternate; }
+  #street .cloud.c1 .drift { animation-duration: 62s; animation-direction: alternate-reverse; }
+  #street .cloud.c2 .drift { animation-duration: 54s; }
+  #street .flock { animation: flock 24s ease-in-out infinite alternate; }
+  #street .bird { transform-box: fill-box; transform-origin: 50% 70%; animation: flap .42s ease-in-out infinite alternate; }
+  #street .canopy { transform-box: view-box; transform-origin: 1338px 408px; animation: sway 5.5s ease-in-out infinite alternate; }
+  #street .auto-ink { animation: idle .18s steps(2, jump-none) infinite; }
+  #street .puff { transform-box: fill-box; transform-origin: center; animation: puff 1.8s ease-out infinite; }
+  #street .puffs .puff:nth-child(2) { animation-delay: .6s; }
+  #street .puffs .puff:nth-child(3) { animation-delay: 1.2s; }
+  #street .flutter { transform-box: fill-box; transform-origin: 50% 0; animation: flutter 3s ease-in-out infinite alternate; }
+  #street .bulb { animation: twinkle 1.6s ease-in-out infinite alternate; }
+  #street .glows rect { animation: flicker 7s linear infinite; }
+  #street .sun { transform-box: fill-box; transform-origin: center; animation: glow 4s ease-in-out infinite alternate; }
+  .street-hint svg { animation: nudge 2.4s ease-in-out infinite; }
+  .hero .polaroid { animation: sway-photo 6s ease-in-out infinite alternate; }
+  .tile .ico svg.i { animation: bob 2.8s ease-in-out infinite alternate; }
+  .tiles .tile:nth-child(2) .ico svg.i { animation-delay: -.7s; }
+  .tiles .tile:nth-child(3) .ico svg.i { animation-delay: -1.4s; }
+  .tiles .tile:nth-child(4) .ico svg.i { animation-delay: -2.1s; }
+  .tile:hover .ico svg.i { animation-duration: .5s; }
+  .play::before { content: ""; position: absolute; left: 50%; top: 50%; width: clamp(66px, 9vw, 96px); height: clamp(66px, 9vw, 96px); border-radius: 50%; border: 3px solid #E5B450; opacity: 0; pointer-events: none; animation: ring 2.2s ease-out infinite; }
+  .emblem .embers circle { opacity: 0; animation: ember var(--dur, 5s) linear var(--del, 0s) infinite; }
+
+  /* Scroll motion: things move with you as you read down the page */
+  .feature .screen { scale: calc(.88 + .12 * var(--e, 1)); }
+  main h2 { translate: calc((1 - var(--e, 1)) * -32px) 0; }
+  .repos > li:nth-child(odd) { translate: calc((1 - var(--e, 1)) * -60px) 0; }
+  .repos > li:nth-child(even) { translate: calc((1 - var(--e, 1)) * 60px) 0; }
+  .systems > li { translate: calc((1 - var(--e, 1)) * 40px) 0; }
+  .shipped > li { rotate: calc((var(--p, .5) - .5) * 12deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grid > li .media > img.cover { scale: 1.12; translate: 0 calc((var(--p, .5) - .5) * -22px); }
+  .grid > li .media .fg { translate: 0 calc((var(--p, .5) - .5) * -14px); }
+  .grid > li .media .blob { translate: 0 calc((var(--p, .5) - .5) * 10px); }
+}
+@keyframes drift { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
+@keyframes flock { from { transform: translate(0, 0); } to { transform: translate(110px, -16px); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-0.55); } }
+@keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+@keyframes idle { from { transform: translateY(0); } to { transform: translateY(-0.9px); } }
+@keyframes puff { 0% { opacity: .32; transform: translate(0, 0) scale(.6); } 100% { opacity: 0; transform: translate(18px, -12px) scale(2.4); } }
+@keyframes flutter { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+@keyframes flicker { 0%, 86%, 100% { opacity: .45; } 88% { opacity: .06; } 90% { opacity: .45; } 92% { opacity: .1; } 94% { opacity: .45; } }
+@keyframes glow { from { transform: scale(1); } to { transform: scale(1.06); } }
+@keyframes nudge { 0%, 100% { transform: translate(0, 14px); } 50% { transform: translate(6px, 18px); } }
+@keyframes sway-photo { from { transform: rotate(2.6deg); } to { transform: rotate(.6deg); } }
+@keyframes bob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-4px) rotate(2deg); } }
+@keyframes ring { 0% { transform: translate(-50%, -50%) scale(.9); opacity: .85; } 100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; } }
+@keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .95; } 100% { transform: translate(var(--dx, 0px), -120px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } .plane-sky { display: none; } }
 </style>
 </head>
 <body>
@@ -626,6 +705,14 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   </section>
 
   <section class="band band-contact" id="contact" aria-labelledby="contact-title">
+    <svg class="plane-sky" viewBox="0 0 620 300" aria-hidden="true">
+      <path id="flight" class="trail" d="M -30 250 C 90 190, 170 262, 260 210 C 340 166, 352 88, 296 82 C 240 76, 236 150, 308 164 C 410 184, 480 96, 650 60"/>
+      <g class="plane">
+        <path class="pl-body" d="M 22 0 L -20 -16 L -12 0 L -20 16 Z"/>
+        <path class="pl-fold" d="M 22 0 L -12 0 L -16 9"/>
+        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto"><mpath href="#flight" xlink:href="#flight"/></animateMotion>
+      </g>
+    </svg>
     <div class="wrap">
       <h2 id="contact-title">Need a gameplay programmer?</h2>
       <p class="lede">I'm open to new roles, freelance work and game jams. Tell me what you're making.</p>
@@ -769,13 +856,15 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
   }
   syncThemeLabel();
 
+  var streetFar = null, tribalSun = null;
+
   // ---------- The street ----------
   function drawStreet() {
     var svg = document.getElementById('street');
     if (!svg) return;
     Sk.seed(20261207);
-    var G = 522, ink = [], wash = [], signs = [];
-    function I(d, x, cls) { ink.push({ d: d, x: x, cls: cls || '' }); }
+    var G = 522, ink = [], wash = [], signs = [], glows = [], BB = null, CUR = null;
+    function I(d, x, cls, grp) { ink.push({ d: d, x: x, cls: cls || '', grp: grp || CUR }); }
     function W(x, y, w, h, color, op, jit) { wash.push({ d: Sk.washPath(x, y, w, h, jit), c: color, o: op }); }
 
     var B = [
@@ -810,7 +899,7 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
           I(Sk.rect(wx, wy, ww, wh, { over: 3, r: 0.8 }), wx, 'thin');
           I(Sk.line(wx - 4, wy - 5, wx + ww + 4, wy - 5, { over: 2 }), wx, 'thin');
           var r = Sk.rand();
-          if (r < 0.2) W(wx - 1, wy - 1, ww + 2, wh + 2, '#F2B83E', 0.75, 2);
+          if (r < 0.2) { W(wx - 1, wy - 1, ww + 2, wh + 2, '#F2B83E', 0.75, 2); glows.push([wx, wy, ww, wh]); }
           else if (r < 0.55) I(Sk.hatch(wx + 1, wy + 1, ww - 2, wh - 2, { gap: 5 }), wx, 'faint');
           else I(Sk.line(wx + ww / 2, wy + 1, wx + ww / 2, wy + wh - 1, { over: 0.5 }), wx, 'faint');
           if (r > 0.75) W(wx - 2, wy - 2, ww + 4, wh + 4, PAINT.blue, 0.35, 2);
@@ -852,6 +941,8 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
         I(Sk.line(bbx + 26, bby + bbh + 4, bbx + bbw - 26, t - 3, { over: 1 }), bbx, 'thin');
         I(Sk.line(bbx + 26, t - 3, bbx + bbw - 26, bby + bbh + 4, { over: 1 }), bbx, 'thin');
         signs.push({ slug: 'tribal', big: true, label: 'Tribal Warfare', x: bbx, y: bby, w: bbw, h: bbh });
+        I(Sk.line(bbx + 4, bby - 9, bbx + bbw - 4, bby - 9, { over: 3 }), bbx, 'faint');
+        BB = { x: bbx, y: bby, w: bbw };
       } else {
         I(Sk.line(x + 4, t - 12, x + w - 4, t - 12, { over: 2 }), x, 'thin');
         for (var px = x + 8; px < x + w - 4; px += 16) I(Sk.line(px, t - 12, px, t, { over: 0.5 }), px, 'faint');
@@ -886,14 +977,17 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     I(Sk.line(1332, 420, 1306, 386, { over: 2 }), 1306, 'thin');
     I(Sk.line(1344, 410, 1372, 380, { over: 2 }), 1344, 'thin');
     W(tcx - 66, tcy - 62, 132, 120, PAINT.sap, 0.55, 12);
+    CUR = 'canopy';
     for (var k = 0; k < 11; k++) {
       var a = k / 11 * Math.PI * 2, rr = 34 + Sk.j(10);
       I(Sk.ellipse(tcx + Math.cos(a) * rr, tcy + Math.sin(a) * rr * 0.8, 18 + Sk.j(5), 14 + Sk.j(4), { r: 0.12 }), tcx, 'thin');
     }
     I(Sk.ellipse(tcx, tcy, 22, 18, { r: 0.12 }), tcx, 'faint');
+    CUR = null;
 
     // An auto-rickshaw parked outside Liquid Painting. It opens Drive Quest.
     var A = { x: 1040, y: G + 30 };
+    CUR = 'auto';
     W(A.x + 36, A.y - 76, 70, 30, PAINT.payne, 0.7, 3);
     W(A.x + 4, A.y - 46, 104, 36, '#E2B93B', 0.8, 4);
     W(A.x + 6, A.y - 20, 100, 10, PAINT.sap, 0.6, 2);
@@ -906,11 +1000,8 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     I(Sk.ellipse(A.x + 92, A.y - 8, 10, 10, { r: 0.04 }), A.x + 82);
     I(Sk.ellipse(A.x + 20, A.y - 8, 3, 3), A.x + 20, 'thin');
     I(Sk.ellipse(A.x + 92, A.y - 8, 3, 3), A.x + 92, 'thin');
+    CUR = null;
 
-    // Birds
-    [[188, 70], [212, 58], [1118, 74], [1136, 86]].forEach(function (p) {
-      I(Sk.line(p[0] - 7, p[1] - 4, p[0], p[1], { over: 0.5, r: 0.4 }) + Sk.line(p[0], p[1], p[0] + 8, p[1] - 5, { over: 0.5, r: 0.4 }), p[0], 'thin');
-    });
 
     // Street
     I(Sk.line(-20, G, 1420, G, { over: 0, bow: 0.15 }), 0);
@@ -918,16 +1009,48 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     for (var rx = 40; rx < 1400; rx += 92) I(Sk.line(rx, G + 32 + Sk.j(3), rx + 34, G + 32 + Sk.j(3), { over: 2 }), rx, 'faint');
 
     // Paint the layers: washes, hover backgrounds, ink, then the things you can press
+    function washEl(p, parent) {
+      el('path', { d: p.d, fill: p.c, 'fill-opacity': p.o, stroke: p.c, 'stroke-opacity': Math.min(0.7, p.o * 0.8), 'stroke-width': 2.4 }, parent);
+    }
+    // Sky first, then the far layer (sun or moon, clouds, birds) that drifts and moves slower when you scroll
+    var gsky = el('g', { 'class': 'washes', filter: 'url(#wc)' }, svg);
+    washEl(wash.shift(), gsky);
+    var far = el('g', { 'class': 'far' }, svg);
+    streetFar = far;
+    var sun = el('g', { 'class': 'sun' }, far);
+    el('circle', { 'class': 'sun-disc', cx: 150, cy: 108, r: 30 }, sun);
+    el('path', { 'class': 'sun-ink', d: Sk.ellipse(150, 108, 30, 30, { r: 0.03 }) }, sun);
+    var CLOUD = 'M -64 12 Q -70 -6 -50 -10 Q -46 -32 -20 -28 Q -8 -46 16 -34 Q 34 -44 46 -24 Q 70 -22 64 0 Q 74 14 56 16 Z';
+    [[300, 62, 0.85], [800, 70, 1.15], [1210, 52, 0.8]].forEach(function (c, i) {
+      var o = el('g', { 'class': 'cloud c' + i, transform: 'translate(' + c[0] + ' ' + c[1] + ') scale(' + c[2] + ')' }, far);
+      var dr = el('g', { 'class': 'drift' }, o);
+      el('path', { 'class': 'cloud-fill', d: CLOUD }, dr);
+      el('path', { 'class': 'cloud-ink', d: CLOUD, 'vector-effect': 'non-scaling-stroke' }, dr);
+    });
+    var flock = el('g', { 'class': 'flock' }, far);
+    [[188, 74], [210, 62], [232, 78], [1112, 80], [1134, 92]].forEach(function (b, i) {
+      var o = el('g', { transform: 'translate(' + b[0] + ' ' + b[1] + ')' }, flock);
+      var bird = el('g', { 'class': 'bird' }, o);
+      bird.style.animationDelay = (-i * 0.17).toFixed(2) + 's';
+      el('path', { d: 'M -8 -4 Q -4 -5 0 0 Q 4 -6 9 -5' }, bird);
+    });
     var gw = el('g', { 'class': 'washes', filter: 'url(#wc)' }, svg);
     wash.forEach(function (p) {
-      el('path', { d: p.d, fill: p.c, 'fill-opacity': p.o, stroke: p.c, 'stroke-opacity': Math.min(0.7, p.o * 0.8), 'stroke-width': 2.4 }, gw);
+      washEl(p, gw);
+    });
+    var gg = el('g', { 'class': 'glows' }, svg);
+    glows.forEach(function (w, i) {
+      var r = el('rect', { x: w[0] + 1, y: w[1] + 1, width: w[2] - 2, height: w[3] - 2 }, gg);
+      r.style.animationDelay = (-i * 1.7).toFixed(1) + 's';
+      r.style.animationDuration = (6 + (i % 3) * 1.5) + 's';
     });
     var gs = el('g', { 'class': 'signs' }, svg);
     var gi = el('g', { 'class': 'ink' }, svg);
+    var sub = { canopy: el('g', { 'class': 'canopy' }, gi), auto: el('g', { 'class': 'auto-ink' }, gi) };
     ink.forEach(function (p) {
       var at = { d: p.d, 'data-x': Math.round(p.x) };
       if (p.cls) at['class'] = p.cls;
-      el('path', at, gi);
+      el('path', at, p.grp ? sub[p.grp] : gi);
     });
     var gt = el('g', { 'class': 'signs-front' }, svg);
     function hoverBg(g, r) {
@@ -954,15 +1077,29 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       hoverBg(g, bgr);
       pressable(g);
     });
+    if (BB) {
+      var gb = el('g', { 'class': 'bulbs' }, gt);
+      var nb = 0;
+      for (var bx2 = BB.x + 12; bx2 <= BB.x + BB.w - 10; bx2 += 19) {
+        var bulb = el('circle', { 'class': 'bulb', cx: bx2, cy: BB.y - 7, r: 3 }, gb);
+        bulb.style.animationDelay = (-(nb % 4) * 0.4).toFixed(1) + 's';
+        nb++;
+      }
+    }
     POSTERS.forEach(function (p, i) {
       Sk.seed(900 + i);
       var g = el('g', { 'class': 'poster', tabindex: '0', role: 'button', 'aria-label': 'Open ' + p.label, 'data-open': p.slug, transform: 'rotate(' + p.rot + ' ' + (p.x + 24) + ' ' + (p.y + 26) + ')' }, gt);
-      el('rect', { 'class': 'card-bg', x: p.x, y: p.y, width: 48, height: 52 }, g);
-      el('image', { href: img(p.id, 120, 120), x: p.x + 4, y: p.y + 4, width: 40, height: 40, preserveAspectRatio: 'xMidYMid slice' }, g);
-      el('path', { 'class': 'pframe', d: Sk.rect(p.x, p.y, 48, 52, { over: 3, r: 0.6 }) }, g);
-      el('rect', { 'class': 'tape', x: p.x + 14, y: p.y - 5, width: 20, height: 9, transform: 'rotate(-6 ' + (p.x + 24) + ' ' + p.y + ')' }, g);
+      var fl = el('g', { 'class': 'flutter' }, g);
+      fl.style.animationDuration = (2.6 + i * 0.45).toFixed(2) + 's';
+      fl.style.animationDelay = (-i * 0.7).toFixed(1) + 's';
+      el('rect', { 'class': 'card-bg', x: p.x, y: p.y, width: 48, height: 52 }, fl);
+      el('image', { href: img(p.id, 120, 120), x: p.x + 4, y: p.y + 4, width: 40, height: 40, preserveAspectRatio: 'xMidYMid slice' }, fl);
+      el('path', { 'class': 'pframe', d: Sk.rect(p.x, p.y, 48, 52, { over: 3, r: 0.6 }) }, fl);
+      el('rect', { 'class': 'tape', x: p.x + 14, y: p.y - 5, width: 20, height: 9, transform: 'rotate(-6 ' + (p.x + 24) + ' ' + p.y + ')' }, fl);
       pressable(g);
     });
+    var gp = el('g', { 'class': 'puffs' }, gt);
+    for (var q = 0; q < 3; q++) el('circle', { 'class': 'puff', cx: A.x + 114, cy: A.y - 16, r: 4 }, gp);
     var ag = el('g', { 'class': 'auto', tabindex: '0', role: 'button', 'aria-label': 'Open Drive Quest', 'data-open': 'drive-quest' }, gt);
     el('rect', { 'class': 'hit', x: A.x - 4, y: A.y - 80, width: 200, height: 84 }, ag);
     el('text', { x: A.x + 118, y: A.y - 6, 'font-size': 15 }, ag).textContent = 'Drive Quest';
@@ -1035,8 +1172,9 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     }
     if (em) {
       Sk.seed(4242);
+      tribalSun = el('g', { 'class': 'tsun' }, em);
+      el('circle', { cx: 330, cy: 112, r: 62, fill: '#D9A23D', 'fill-opacity': 0.85, filter: 'url(#wc)' }, tribalSun);
       var gw = el('g', { filter: 'url(#wc)' }, em);
-      el('circle', { cx: 330, cy: 112, r: 62, fill: '#D9A23D', 'fill-opacity': 0.85 }, gw);
       el('path', { d: 'M0 282 L70 236 L130 262 L200 214 L270 252 L330 222 L440 268 L440 340 L0 340 Z', fill: '#C0673A', 'fill-opacity': 0.55 }, gw);
       var d = '';
       d += Sk.poly([[0, 282], [70, 236], [130, 262], [200, 214], [270, 252], [330, 222], [440, 268]], { over: 3 });
@@ -1053,6 +1191,13 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
         d += Sk.poly(z, { over: 0.5, r: 0.4 });
       });
       el('path', { 'class': 'chalk', d: d }, em);
+      var ge = el('g', { 'class': 'embers' }, em);
+      for (var q = 0; q < 12; q++) {
+        var c = el('circle', { cx: (30 + Sk.rand() * 380).toFixed(1), cy: (246 + Sk.rand() * 44).toFixed(1), r: (1.5 + Sk.rand() * 1.8).toFixed(1) }, ge);
+        c.style.setProperty('--dur', (3.6 + Sk.rand() * 3).toFixed(2) + 's');
+        c.style.setProperty('--del', (-Sk.rand() * 6).toFixed(2) + 's');
+        c.style.setProperty('--dx', Sk.j(20).toFixed(1) + 'px');
+      }
     }
   }
 
@@ -1322,6 +1467,41 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
     }, { rootMargin: '-40% 0px -55% 0px' });
     ['hero', 'reel', 'work', 'games', 'code', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) sio.observe(s); });
   }
+  // 4. Scroll-linked motion: the sky and photo drift at their own pace, and headings,
+  //    cards and the Tribal Warfare sun move with the scroll position.
+  var SP_SEL = '.feature .screen, main h2, .repos > li, .systems > li, .shipped > li, .grid > li, .tribal-card';
+  var spActive = [];
+  var heroPhoto = document.querySelector('.hero .polaroid');
+  function updateScrollFx() {
+    var vh = window.innerHeight, y = window.scrollY;
+    spActive.forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+      var e = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.55)));
+      n.style.setProperty('--p', p.toFixed(3));
+      n.style.setProperty('--e', e.toFixed(3));
+      if (tribalSun && n.classList.contains('tribal-card')) tribalSun.setAttribute('transform', 'translate(0 ' + ((1 - e) * 90).toFixed(1) + ')');
+    });
+    if (y < 1600) {
+      if (streetFar) streetFar.style.transform = 'translate(0px, ' + (y * 0.22).toFixed(1) + 'px)';
+      if (heroPhoto) heroPhoto.style.translate = window.innerWidth > 820 ? '0 ' + (-y * 0.12).toFixed(1) + 'px' : '';
+    }
+  }
+  if (MOTION) {
+    var spIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = spActive.indexOf(e.target);
+        if (e.isIntersecting && i === -1) spActive.push(e.target);
+        else if (!e.isIntersecting && i !== -1) spActive.splice(i, 1);
+      });
+      onScroll();
+    }, { rootMargin: '15% 0px 15% 0px' });
+    document.querySelectorAll(SP_SEL).forEach(function (n) { spIO.observe(n); });
+  } else {
+    var ps = document.querySelector('.plane-sky');
+    if (ps && ps.pauseAnimations) ps.pauseAnimations();
+  }
+
   var bar = document.getElementById('progress');
   var ticking = false;
   function onScroll() {
@@ -1332,14 +1512,17 @@ dialog::backdrop { background: rgba(14, 16, 24, 0.66); }
       var max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ')';
       if (max > 0 && window.scrollY >= max - 4) setActive('contact');
+      if (MOTION) updateScrollFx();
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   drawStreet();
   drawTribal();
   frameAll();
+  onScroll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { frameAll(); });
 })();
 </script>
